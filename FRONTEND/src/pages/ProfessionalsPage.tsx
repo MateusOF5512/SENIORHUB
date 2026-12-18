@@ -22,6 +22,7 @@ function read(params: URLSearchParams) {
     availability: params.get("availability") ?? "",
     home_visit: params.get("home_visit") === "1",
     in_person: params.get("in_person") === "1",
+    remote_visit: params.get("remote_visit") === "1",
     price_unit: params.get("price_unit") ?? "",
     sort: params.get("sort") ?? "relevance",
     page: params.get("page") ?? "1",
@@ -76,6 +77,7 @@ export function ProfessionalsPage() {
         availability: filters.availability,
         home_visit: filters.home_visit ? true : undefined,
         in_person: filters.in_person ? true : undefined,
+        remote_visit: filters.remote_visit ? true : undefined,
         price_unit: filters.price_unit,
         sort: filters.sort,
         page: filters.page,
@@ -115,6 +117,7 @@ export function ProfessionalsPage() {
     }
     if (next.home_visit) search.set("home_visit", "1")
     if (next.in_person) search.set("in_person", "1")
+    if (next.remote_visit) search.set("remote_visit", "1")
     setParams(search)
   }
 
@@ -200,14 +203,15 @@ export function ProfessionalsPage() {
               <option value="servico">Serviço</option>
             </select>
           </label>
-          <label className={ui.check}><input type="checkbox" checked={draft.home_visit} onChange={(event) => setDraft({ ...draft, home_visit: event.target.checked })} /> Atendimento domiciliar</label>
-          <label className={ui.check}><input type="checkbox" checked={draft.in_person} onChange={(event) => setDraft({ ...draft, in_person: event.target.checked })} /> Atendimento presencial</label>
+          <label className={ui.check}><input type="checkbox" checked={draft.home_visit} onChange={(event) => setDraft({ ...draft, home_visit: event.target.checked })} /> Domiciliar</label>
+          <label className={ui.check}><input type="checkbox" checked={draft.in_person} onChange={(event) => setDraft({ ...draft, in_person: event.target.checked })} /> Presencial</label>
+          <label className={ui.check}><input type="checkbox" checked={draft.remote_visit} onChange={(event) => setDraft({ ...draft, remote_visit: event.target.checked })} /> Remoto</label>
           <button className={`${ui.btn} ${ui.primary}`} type="submit">Aplicar filtros</button>
           <button
             className={`${ui.btn} ${ui.ghost}`}
             type="button"
             onClick={() => {
-              const cleared = { ...draft, q: "", category: "", specialty: "", city: "", region: "", price_min: "", price_max: "", min_rating: "", availability: "", home_visit: false, in_person: false, price_unit: "", sort: "relevance" }
+              const cleared = { ...draft, q: "", category: "", specialty: "", city: "", region: "", price_min: "", price_max: "", min_rating: "", availability: "", home_visit: false, in_person: false, remote_visit: false, price_unit: "", sort: "relevance" }
               setDraft(cleared)
               apply(cleared)
             }}

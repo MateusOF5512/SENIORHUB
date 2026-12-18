@@ -13,7 +13,7 @@ def _filters(
     client_id: str | None = None,
     category: str | None = None,
     city: str | None = None,
-    attendance: Literal["domiciliar", "presencial"] | None = None,
+    attendance: Literal["domiciliar", "presencial", "remoto"] | None = None,
     frequency: str | None = None,
     pay_min: Annotated[float | None, Query(ge=0)] = None,
     pay_max: Annotated[float | None, Query(ge=0)] = None,

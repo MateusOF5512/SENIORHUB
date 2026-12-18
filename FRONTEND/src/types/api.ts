@@ -18,9 +18,12 @@ export type Category = {
 export type Professional = {
   id: string
   name: string
+  photo_url?: string | null
   profession: string
   specialties: string[]
   category_ids: string[]
+  category_group: string
+  category_name: string
   city: string
   state: string
   region: string
@@ -32,6 +35,7 @@ export type Professional = {
   availability: string
   home_visit: boolean
   in_person: boolean
+  remote_visit: boolean
   featured: boolean
   demonstrative: boolean
 }
@@ -112,6 +116,7 @@ export type ClientPublic = {
 export type Client = ClientPublic & {
   email: string
   phone: string
+  photo_url?: string | null
   created_at: string
 }
 
@@ -139,6 +144,7 @@ export type Job = {
   title: string
   category_id: string
   category_name: string
+  category_group: string
   city: string
   state: string
   summary: string
@@ -151,6 +157,8 @@ export type Job = {
   elderly_count: number
   status: string
   home_visit: boolean
+  in_person: boolean
+  remote_visit: boolean
 }
 
 export type JobDetail = Job & {
@@ -182,6 +190,8 @@ export type JobWrite = {
   state: string
   address: string
   home_visit: boolean
+  in_person: boolean
+  remote_visit: boolean
   attendance_notes: string
   weekdays: string[]
   schedule: string

@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom"
 import { useSession } from "../contexts/Session.tsx"
 import { useToast } from "../contexts/Toast.tsx"
 import { api } from "../services/api.ts"
-import { formatDate, priceLabel, statusLabel, weekdayLabel } from "../services/format.ts"
+import { attendanceSummary, formatDate, priceLabel, statusLabel, weekdayLabel } from "../services/format.ts"
 import type { JobDetail } from "../types/api.ts"
 import ui from "../styles/ui.module.css"
 
@@ -55,7 +55,7 @@ export function JobDetailPage() {
       <dl className={ui.dl}>
         <dt>Profissional</dt><dd>{job.professional_type} · {job.specialty}</dd>
         <dt>Lugar</dt><dd>{job.address}, {job.city}/{job.state}</dd>
-        <dt>Atendimento</dt><dd>{job.home_visit ? "Domiciliar" : "Presencial"}</dd>
+        <dt>Atendimento</dt><dd>{attendanceSummary(job)}</dd>
         <dt>Notas</dt><dd>{job.attendance_notes || "—"}</dd>
         <dt>Dias</dt><dd>{job.weekdays.map(weekdayLabel).join(", ")}</dd>
         <dt>Horário</dt><dd>{job.schedule}</dd>

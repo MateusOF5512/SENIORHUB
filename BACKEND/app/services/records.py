@@ -190,6 +190,7 @@ class AccountService:
             "phone": client["phone"],
             "city": client["city"],
             "state": client["state"],
+            "photo_url": client.get("photo_url"),
             "created_at": client["created_at"],
         }
 
@@ -313,6 +314,8 @@ class JobService:
             raise ApiError(422, "validation_error", "Data de início inválida. Use AAAA-MM-DD.") from exc
         if payload["elderly_count"] < len(payload["elderly_ids"]):
             raise ApiError(422, "validation_error", "A quantidade de idosos não pode ser menor que as pessoas selecionadas.")
+        if not any([payload.get("home_visit"), payload.get("in_person"), payload.get("remote_visit")]):
+            raise ApiError(422, "validation_error", "Marque pelo menos uma forma de atendimento.")
         owned = {person["id"]: person for person in self.elderly.list_for_client(payload["client_id"])}
         for elderly_id in payload["elderly_ids"]:
             if elderly_id not in owned:
@@ -338,7 +341,9 @@ class JobService:
         attendance = params.get("attendance")
         if attendance == "domiciliar" and not job.get("home_visit"):
             return False
-        if attendance == "presencial" and job.get("home_visit"):
+        if attendance == "presencial" and not job.get("in_person", not job.get("home_visit")):
+            return False
+        if attendance == "remoto" and not job.get("remote_visit"):
             return False
         if params.get("pay_min") is not None and job.get("estimated_value", 0) < params["pay_min"]:
             return False
@@ -356,6 +361,7 @@ class JobService:
             "title": job["title"],
             "category_id": job.get("category_id", ""),
             "category_name": category["name"] if category else "Categoria",
+            "category_group": category["group"] if category else "domestico",
             "city": job.get("city", ""),
             "state": job.get("state", ""),
             "summary": clip(job.get("description", "")),
@@ -368,6 +374,8 @@ class JobService:
             "elderly_count": job.get("elderly_count", 0),
             "status": job.get("status", "aberta"),
             "home_visit": bool(job.get("home_visit")),
+            "in_person": bool(job.get("in_person", not job.get("home_visit"))),
+            "remote_visit": bool(job.get("remote_visit")),
         }
 
     def _detail_fields(self, job: dict) -> dict:

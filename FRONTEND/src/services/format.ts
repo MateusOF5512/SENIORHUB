@@ -49,6 +49,31 @@ export function weekdayLabel(code: string) {
   return WEEKDAYS.find(([key]) => key === code)?.[1] ?? code
 }
 
+const ATTENDANCE_LABELS = {
+  home_visit: "Domiciliar",
+  in_person: "Presencial",
+  remote_visit: "Remoto",
+} as const
+
+export function attendanceModes(modes: {
+  home_visit?: boolean
+  in_person?: boolean
+  remote_visit?: boolean
+}) {
+  return (Object.keys(ATTENDANCE_LABELS) as (keyof typeof ATTENDANCE_LABELS)[])
+    .filter((key) => Boolean(modes[key]))
+    .map((key) => ({ key, label: ATTENDANCE_LABELS[key] }))
+}
+
+export function attendanceSummary(modes: {
+  home_visit?: boolean
+  in_person?: boolean
+  remote_visit?: boolean
+}) {
+  const items = attendanceModes(modes)
+  return items.length ? items.map((item) => item.label).join(" · ") : "A combinar"
+}
+
 export function formatDate(iso: string) {
   const day = iso.slice(0, 10)
   const [year, month, date] = day.split("-")

@@ -1,0 +1,241 @@
+.shell {
+  width: min(720px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: 22px 0 48px;
+}
+
+.lead {
+  margin-top: 10px;
+  color: var(--mute);
+  max-width: 46ch;
+  line-height: 1.55;
+}
+
+.stepper {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0 22px;
+}
+
+.progress {
+  height: 5px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--royal), var(--hub));
+  border-radius: inherit;
+  transition: width 0.28s ease;
+}
+
+.mobileStep {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--royal);
+  letter-spacing: 0.02em;
+}
+
+.steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.stepItem {
+  flex: 1;
+  min-width: 0;
+}
+
+.stepBtn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  cursor: default;
+  color: var(--mute);
+  text-align: center;
+}
+
+.stepBtn[data-clickable="true"] {
+  cursor: pointer;
+}
+
+.stepBtn[data-clickable="true"]:hover .stepNum {
+  border-color: var(--hub);
+}
+
+.stepNum {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  background: var(--white);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.stepOn .stepNum {
+  border-color: var(--royal);
+  background: var(--royal);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(18, 57, 197, 0.22);
+}
+
+.stepDone .stepNum {
+  border-color: var(--royal);
+  background: var(--wash);
+  color: var(--royal);
+}
+
+.stepLabel {
+  font-size: 0.7rem;
+  line-height: 1.25;
+  max-width: 8rem;
+  display: none;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: 0 8px 28px rgba(32, 41, 56, 0.05);
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.panelHint {
+  margin: 6px 0 0;
+  color: var(--mute);
+  font-size: 0.98rem;
+}
+
+.panelBody {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.section {
+  display: grid;
+  gap: 10px;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.sectionHint {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.actionsEnd {
+  justify-content: flex-end;
+}
+
+.review {
+  display: grid;
+  gap: 16px;
+}
+
+.reviewBlock {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.reviewBlock h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--mute);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.reviewBlock p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.editRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .stepLabel {
+    display: block;
+  }
+
+  .mobileStep {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .steps {
+    display: none;
+  }
+
+  .shell {
+    width: min(720px, calc(100% - 20px));
+    padding-bottom: 40px;
+  }
+
+  .panel {
+    padding: 18px 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .actionsEnd {
+    align-items: stretch;
+  }
+}

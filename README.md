@@ -68,3 +68,9 @@ python -m pytest backend\tests -q
 ## O que persiste
 
 Criar vaga, editar, mudar status, cadastrar e excluir familiar, favoritar e atualizar o perfil gravam em `basededados.json` e continuam depois de reiniciar o backend.
+
+
+git add .
+git commit -m "fix: permitir host Render no vite preview"
+git push
+

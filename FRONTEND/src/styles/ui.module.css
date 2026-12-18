@@ -13,6 +13,7 @@
   z-index: 10;
   background: var(--white);
   border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .bar {
@@ -71,7 +72,7 @@
 .footer {
   border-top: 1px solid var(--line);
   background: var(--white);
-  padding: 28px 0 40px;
+  padding: 28px 0 max(40px, calc(28px + env(safe-area-inset-bottom, 0px)));
   color: var(--mute);
 }
 
@@ -80,6 +81,10 @@
 .stack { display: grid; gap: 16px; }
 
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.actionStack {
+  width: 100%;
+}
 
 .card {
   background: var(--white);
@@ -123,6 +128,13 @@
 }
 
 .area { min-height: 120px; resize: vertical; }
+
+.input:focus-visible,
+.select:focus-visible,
+.area:focus-visible {
+  border-color: var(--royal);
+  box-shadow: 0 0 0 3px var(--wash);
+}
 
 .error { color: var(--danger); font-size: 0.95rem; }
 
@@ -171,14 +183,31 @@
   align-items: start;
 }
 
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
+  align-items: flex-start;
+}
+
+.cardIntro {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.cardFav {
+  flex-shrink: 0;
+}
+
 .price { font-family: var(--font-display); font-weight: 600; color: var(--ink); }
 
 .toast {
   position: fixed;
   right: 16px;
-  bottom: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
   z-index: 30;
-  max-width: min(420px, calc(100% - 32px));
+  max-width: min(420px, calc(100vw - 32px));
   background: var(--ink);
   color: var(--white);
   border-radius: 12px;
@@ -246,7 +275,129 @@
 .dl dd { margin: 0; }
 
 @media (max-width: 900px) {
+  .wrap {
+    width: min(var(--content), calc(100% - 24px));
+  }
+
+  .page {
+    padding: 22px 0 48px;
+  }
+
   .grid3, .stats, .side, .grid2, .dl { grid-template-columns: 1fr; }
-  .bar { flex-wrap: wrap; padding: 10px 0; }
-  .nav { order: 3; width: 100%; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 10px 0;
+  }
+
+  .bar > a:first-of-type {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    order: unset;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-bottom: 2px;
+  }
+
+  .nav a {
+    font-size: 0.98rem;
+  }
+
+  .actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    flex-wrap: nowrap;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  .side {
+    gap: 18px;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+
+  .menu a {
+    padding: 0 14px;
+  }
+
+  .pro {
+    grid-template-columns: 56px 1fr;
+    gap: 12px;
+  }
+
+  .mono {
+    width: 56px;
+    height: 56px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    width: min(var(--content), calc(100% - 20px));
+  }
+
+  .h1 {
+    font-size: clamp(1.65rem, 8vw, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  .actions .btn {
+    padding: 0 11px;
+    font-size: 0.92rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .pro {
+    grid-template-columns: 1fr;
+  }
+
+  .pro .mono {
+    justify-self: start;
+  }
+
+  .pager {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .toast {
+    right: 12px;
+    left: 12px;
+  }
+
+  .actionStack .btn,
+  .actionStack a.btn {
+    flex: 1 1 calc(50% - 5px);
+    min-width: min(100%, 140px);
+    justify-content: center;
+  }
+
+  .actionStack .btn.primary {
+    flex: 1 1 100%;
+  }
 }

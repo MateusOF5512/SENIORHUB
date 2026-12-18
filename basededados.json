@@ -7,7 +7,8 @@
       "phone": "(48) 90000-0001",
       "city": "Florianópolis",
       "state": "SC",
-      "created_at": "2026-01-08T10:00:00-03:00"
+      "created_at": "2026-01-08T10:00:00-03:00",
+      "photo_url": "/imagens/imagem-fakes/ana.avif"
     },
     {
       "id": "8dba7d65-7fe2-5069-82cd-3135c4e32e8d",
@@ -122,26 +123,37 @@
   ],
   "professionals": [
     {
-      "id": "263d36aa-9e9b-5e37-a884-03631de7c80f",
-      "name": "Clara Monteiro",
+      "id": "9a8e5c35-8dd5-5066-b5e3-91a1fbc8dc92",
+      "name": "João Pereira",
+      "photo_url": "/imagens/imagem-fakes/joao.jpg",
       "profession": "Fisioterapeuta",
       "category_ids": [
         "2c2bbde3-c5b8-517b-a133-6d8095962303",
-        "6b521f89-0993-5865-b297-787d3c4cc040"
+        "f6575b76-3b09-5a1a-b7dc-b961e01be24d",
+        "d94ece8f-f58a-5160-8c26-853acca23db4",
+        "6b521f89-0993-5865-b297-787d3c4cc040",
+        "27ee1055-15fd-558c-a386-00b6c01ca2e4",
+        "5e2989fa-0240-5fe8-9777-30cf2f3195ff",
+        "820e7670-6582-5573-984e-2664a2f432dc",
+        "c23e4f04-de7c-5338-98ca-565ef30b42bd"
       ],
       "specialties": [
         "Mobilidade",
-        "Equilíbrio"
+        "Equilíbrio",
+        "Exercício guiado",
+        "Visitas em casa"
       ],
       "city": "Florianópolis",
       "state": "SC",
       "region": "Norte da ilha",
-      "bio": "Clara atende famílias da Grande Florianópolis como fisioterapeuta. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Norte da ilha.",
+      "bio": "João atende famílias da Grande Florianópolis como fisioterapeuta. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Norte da ilha.",
       "experience": "Atuação demonstrativa de 12 anos com famílias que contratam fisioterapeuta para pessoas idosas.",
       "years_active": 12,
       "services": [
         "Mobilidade",
         "Equilíbrio",
+        "Exercício guiado",
+        "Visitas em casa",
         "Fisioterapeuta"
       ],
       "education": [
@@ -160,6 +172,7 @@
       ],
       "home_visit": true,
       "in_person": true,
+      "remote_visit": false,
       "availability": "disponivel",
       "schedule": "Manhãs, segunda a sexta",
       "reference_price": 140,
@@ -168,25 +181,36 @@
       "created_at": "2025-11-02T09:00:00-03:00"
     },
     {
-      "id": "649de4a8-0d92-5b0d-837c-b01e801b6a78",
-      "name": "Heitor Bastos",
+      "id": "646f3f64-26d4-5d56-8e2d-bf691af255c4",
+      "name": "Guilherme Oliveira",
+      "photo_url": "/imagens/imagem-fakes/guilherme.avif",
       "profession": "Enfermeiro",
       "category_ids": [
-        "f6575b76-3b09-5a1a-b7dc-b961e01be24d"
+        "f6575b76-3b09-5a1a-b7dc-b961e01be24d",
+        "2c2bbde3-c5b8-517b-a133-6d8095962303",
+        "6b521f89-0993-5865-b297-787d3c4cc040",
+        "1a21db7d-1f53-533a-8feb-6452aa1840e5",
+        "36813f84-7fb7-5db1-acb9-df558c7dc77a",
+        "0da37799-708e-5b26-9657-21e4f130ca25",
+        "74cbee76-e453-5253-855b-e8f61e1817b6"
       ],
       "specialties": [
         "Visita de rotina",
-        "Curativos simples"
+        "Curativos simples",
+        "Plantão hospitalar",
+        "Cuidados em casa"
       ],
       "city": "São José",
       "state": "SC",
       "region": "Kobrasol",
-      "bio": "Heitor atende famílias da Grande Florianópolis como enfermeiro. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Kobrasol.",
+      "bio": "Guilherme atende famílias da Grande Florianópolis como enfermeiro. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Kobrasol.",
       "experience": "Atuação demonstrativa de 9 anos com famílias que contratam enfermeiro para pessoas idosas.",
       "years_active": 9,
       "services": [
         "Visita de rotina",
         "Curativos simples",
+        "Plantão hospitalar",
+        "Cuidados em casa",
         "Enfermeiro"
       ],
       "education": [
@@ -205,6 +229,7 @@
       ],
       "home_visit": true,
       "in_person": true,
+      "remote_visit": true,
       "availability": "disponivel",
       "schedule": "Tardes, segunda a sábado",
       "reference_price": 160,
@@ -213,25 +238,38 @@
       "created_at": "2025-10-18T09:00:00-03:00"
     },
     {
-      "id": "a63bee47-5691-58f0-8011-539edd9ccf17",
-      "name": "Nara Vicente",
+      "id": "47d00a28-b8d2-510b-8c6b-c5123a48e8f3",
+      "name": "Jorge Martins",
+      "photo_url": "/imagens/imagem-fakes/jorge.jpg",
       "profession": "Terapeuta ocupacional",
       "category_ids": [
-        "d94ece8f-f58a-5160-8c26-853acca23db4"
+        "d94ece8f-f58a-5160-8c26-853acca23db4",
+        "c8266c74-b53c-59f5-a646-beb8dfe4e461",
+        "0da37799-708e-5b26-9657-21e4f130ca25",
+        "6b521f89-0993-5865-b297-787d3c4cc040",
+        "36813f84-7fb7-5db1-acb9-df558c7dc77a",
+        "4d7c6581-19c9-5b45-a3ae-b74c1c836cfd",
+        "9c5c3e06-cbf7-5101-a1d3-a1b798b28a64",
+        "2c2bbde3-c5b8-517b-a133-6d8095962303",
+        "d262f73d-507d-5ec6-b52f-b3dd005e7856"
       ],
       "specialties": [
         "Autonomia",
-        "Rotina da casa"
+        "Rotina da casa",
+        "Adaptação do lar",
+        "Organização leve"
       ],
       "city": "Palhoça",
       "state": "SC",
       "region": "Centro",
-      "bio": "Nara atende famílias da Grande Florianópolis como terapeuta ocupacional. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
+      "bio": "Jorge atende famílias da Grande Florianópolis como terapeuta ocupacional. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
       "experience": "Atuação demonstrativa de 7 anos com famílias que contratam terapeuta para pessoas idosas.",
       "years_active": 7,
       "services": [
         "Autonomia",
         "Rotina da casa",
+        "Adaptação do lar",
+        "Organização leve",
         "Terapeuta ocupacional"
       ],
       "education": [
@@ -249,6 +287,7 @@
       ],
       "home_visit": true,
       "in_person": true,
+      "remote_visit": true,
       "availability": "disponivel",
       "schedule": "Manhãs, terça a quinta",
       "reference_price": 130,
@@ -257,25 +296,35 @@
       "created_at": "2025-09-12T09:00:00-03:00"
     },
     {
-      "id": "d6f1e0da-c8d3-54b5-b277-e49f44dd4377",
-      "name": "Davi Lemos",
+      "id": "9df6a634-5b17-552d-adf7-b74a24563b66",
+      "name": "Enzo Carvalho",
+      "photo_url": "/imagens/imagem-fakes/enzo.jpg",
       "profession": "Fonoaudiólogo",
       "category_ids": [
-        "82efee4f-b36c-5bd6-bb56-1233dcdf339d"
+        "82efee4f-b36c-5bd6-bb56-1233dcdf339d",
+        "1438d128-a55b-5063-a08c-a93e21c96799",
+        "d262f73d-507d-5ec6-b52f-b3dd005e7856",
+        "6e08ddd8-6197-56c3-abf2-ab9d7ae82315",
+        "f2abc113-0853-5a94-9297-9d4b1e866aee",
+        "6b521f89-0993-5865-b297-787d3c4cc040"
       ],
       "specialties": [
         "Comunicação",
-        "Voz"
+        "Voz",
+        "Estimulação cognitiva",
+        "Conversa guiada"
       ],
       "city": "Florianópolis",
       "state": "SC",
       "region": "Centro",
-      "bio": "Davi atende famílias da Grande Florianópolis como fonoaudiólogo. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
+      "bio": "Enzo atende famílias da Grande Florianópolis como fonoaudiólogo. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
       "experience": "Atuação demonstrativa de 11 anos com famílias que contratam fonoaudiólogo para pessoas idosas.",
       "years_active": 11,
       "services": [
         "Comunicação",
         "Voz",
+        "Estimulação cognitiva",
+        "Conversa guiada",
         "Fonoaudiólogo"
       ],
       "education": [
@@ -288,10 +337,12 @@
         "Curso demonstrativo de comunicação com famílias."
       ],
       "regions_served": [
-        "Centro"
+        "Centro",
+        "Trindade"
       ],
       "home_visit": false,
       "in_person": true,
+      "remote_visit": true,
       "availability": "agenda_limitada",
       "schedule": "Consultório à tarde",
       "reference_price": 150,
@@ -300,23 +351,35 @@
       "created_at": "2025-08-20T09:00:00-03:00"
     },
     {
-      "id": "7967e57f-4bb0-5d9f-872a-ef7634091a35",
-      "name": "Elisa Prado",
+      "id": "b357578f-60a6-5592-8cbd-d0ddeeed7a2a",
+      "name": "Marcelo Nunes",
+      "photo_url": "/imagens/imagem-fakes/marcelo.avif",
       "profession": "Nutricionista",
       "category_ids": [
-        "c23e4f04-de7c-5338-98ca-565ef30b42bd"
+        "c23e4f04-de7c-5338-98ca-565ef30b42bd",
+        "8e7c41fa-ae94-59b4-855f-81783e63c028",
+        "bea67614-7706-5553-8a3a-f3ec89c7435e",
+        "4d7c6581-19c9-5b45-a3ae-b74c1c836cfd",
+        "f2abc113-0853-5a94-9297-9d4b1e866aee",
+        "2c2bbde3-c5b8-517b-a133-6d8095962303"
       ],
       "specialties": [
-        "Rotina alimentar"
+        "Rotina alimentar",
+        "Cardápio semanal",
+        "Mercado",
+        "Preparo de refeições"
       ],
       "city": "Biguaçu",
       "state": "SC",
       "region": "Centro",
-      "bio": "Elisa atende famílias da Grande Florianópolis como nutricionista. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
+      "bio": "Marcelo atende famílias da Grande Florianópolis como nutricionista. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
       "experience": "Atuação demonstrativa de 6 anos com famílias que contratam nutricionista para pessoas idosas.",
       "years_active": 6,
       "services": [
         "Rotina alimentar",
+        "Cardápio semanal",
+        "Mercado",
+        "Preparo de refeições",
         "Nutricionista"
       ],
       "education": [
@@ -334,6 +397,7 @@
       ],
       "home_visit": true,
       "in_person": true,
+      "remote_visit": true,
       "availability": "disponivel",
       "schedule": "Manhãs, segunda e quarta",
       "reference_price": 120,
@@ -342,23 +406,38 @@
       "created_at": "2025-12-01T09:00:00-03:00"
     },
     {
-      "id": "b0866e76-8bda-5ded-afb9-52ce5015e8a5",
-      "name": "Caio Mendonça",
+      "id": "ed6b5f8e-0403-522d-914c-8d6ff1daf58f",
+      "name": "Paulo Santos",
+      "photo_url": "/imagens/imagem-fakes/paulo.jpg",
       "profession": "Psicólogo",
       "category_ids": [
-        "d262f73d-507d-5ec6-b52f-b3dd005e7856"
+        "d262f73d-507d-5ec6-b52f-b3dd005e7856",
+        "f2abc113-0853-5a94-9297-9d4b1e866aee",
+        "6e08ddd8-6197-56c3-abf2-ab9d7ae82315",
+        "1438d128-a55b-5063-a08c-a93e21c96799",
+        "d47a5a11-8639-5199-851b-31e3c1a81965",
+        "5e2989fa-0240-5fe8-9777-30cf2f3195ff",
+        "2c2bbde3-c5b8-517b-a133-6d8095962303",
+        "82efee4f-b36c-5bd6-bb56-1233dcdf339d",
+        "c23e4f04-de7c-5338-98ca-565ef30b42bd"
       ],
       "specialties": [
-        "Acolhimento familiar"
+        "Acolhimento familiar",
+        "Companhia",
+        "Atividades leves",
+        "Escuta"
       ],
       "city": "Florianópolis",
       "state": "SC",
       "region": "Trindade",
-      "bio": "Caio atende famílias da Grande Florianópolis como psicólogo. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Trindade.",
+      "bio": "Paulo atende famílias da Grande Florianópolis como psicólogo. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Trindade.",
       "experience": "Atuação demonstrativa de 14 anos com famílias que contratam psicólogo para pessoas idosas.",
       "years_active": 14,
       "services": [
         "Acolhimento familiar",
+        "Companhia",
+        "Atividades leves",
+        "Escuta",
         "Psicólogo"
       ],
       "education": [
@@ -371,10 +450,12 @@
         "Curso demonstrativo de comunicação com famílias."
       ],
       "regions_served": [
-        "Trindade"
+        "Trindade",
+        "Centro"
       ],
       "home_visit": false,
       "in_person": true,
+      "remote_visit": true,
       "availability": "agenda_limitada",
       "schedule": "Consultório, terça e quinta",
       "reference_price": 180,
@@ -383,65 +464,33 @@
       "created_at": "2025-06-15T09:00:00-03:00"
     },
     {
-      "id": "292de112-53f5-56cb-9c23-af74d5257875",
-      "name": "Rita Salazar",
-      "profession": "Enfermeira de visita",
-      "category_ids": [
-        "6b521f89-0993-5865-b297-787d3c4cc040"
-      ],
-      "specialties": [
-        "Visita domiciliar"
-      ],
-      "city": "São José",
-      "state": "SC",
-      "region": "Campinas",
-      "bio": "Rita atende famílias da Grande Florianópolis como enfermeira de visita. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Campinas.",
-      "experience": "Atuação demonstrativa de 15 anos com famílias que contratam enfermeira para pessoas idosas.",
-      "years_active": 15,
-      "services": [
-        "Visita domiciliar",
-        "Enfermeira de visita"
-      ],
-      "education": [
-        "Formação demonstrativa em enfermeira de visita."
-      ],
-      "certifications": [
-        "Certificado demonstrativo. Nenhum registro profissional real."
-      ],
-      "courses": [
-        "Curso demonstrativo de comunicação com famílias."
-      ],
-      "regions_served": [
-        "São José",
-        "Florianópolis"
-      ],
-      "home_visit": true,
-      "in_person": false,
-      "availability": "disponivel",
-      "schedule": "Dias inteiros sob reserva",
-      "reference_price": 200,
-      "price_unit": "diaria",
-      "featured": false,
-      "created_at": "2025-07-07T09:00:00-03:00"
-    },
-    {
-      "id": "6f71ecb3-2d0e-5be9-bf7a-f701ee59d65f",
-      "name": "Otto Klein",
+      "id": "19e13f0d-6061-538c-a92c-0f04083694cc",
+      "name": "Antônio Lima",
+      "photo_url": "/imagens/imagem-fakes/antonio.webp",
       "profession": "Podólogo",
       "category_ids": [
-        "74cbee76-e453-5253-855b-e8f61e1817b6"
+        "74cbee76-e453-5253-855b-e8f61e1817b6",
+        "9c5c3e06-cbf7-5101-a1d3-a1b798b28a64",
+        "c8266c74-b53c-59f5-a646-beb8dfe4e461",
+        "6b521f89-0993-5865-b297-787d3c4cc040",
+        "b92fe089-3747-5389-9cf4-986388c2fb7e",
+        "f6575b76-3b09-5a1a-b7dc-b961e01be24d"
       ],
       "specialties": [
-        "Cuidados com os pés"
+        "Cuidados com os pés",
+        "Pequenos ajustes em casa",
+        "Visitas domiciliares"
       ],
       "city": "Palhoça",
       "state": "SC",
       "region": "Pedra Branca",
-      "bio": "Otto atende famílias da Grande Florianópolis como podólogo. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Pedra Branca.",
+      "bio": "Antônio atende famílias da Grande Florianópolis como podólogo. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Pedra Branca.",
       "experience": "Atuação demonstrativa de 18 anos com famílias que contratam podólogo para pessoas idosas.",
       "years_active": 18,
       "services": [
         "Cuidados com os pés",
+        "Pequenos ajustes em casa",
+        "Visitas domiciliares",
         "Podólogo"
       ],
       "education": [
@@ -454,37 +503,53 @@
         "Curso demonstrativo de comunicação com famílias."
       ],
       "regions_served": [
-        "Palhoça"
+        "Palhoça",
+        "São José"
       ],
       "home_visit": true,
       "in_person": true,
-      "availability": "indisponivel",
-      "schedule": "Agenda fechada neste mês",
+      "remote_visit": false,
+      "availability": "disponivel",
+      "schedule": "Visitas sob reserva",
       "reference_price": 110,
       "price_unit": "servico",
       "featured": false,
       "created_at": "2025-05-03T09:00:00-03:00"
     },
     {
-      "id": "ef5c0fac-59f9-568b-b974-261cb2eacc96",
-      "name": "Leda Campos",
+      "id": "1271c0aa-92af-528f-b096-300533469630",
+      "name": "Camila Rodrigues",
+      "photo_url": "/imagens/imagem-fakes/camila.webp",
       "profession": "Cuidadora",
       "category_ids": [
-        "36813f84-7fb7-5db1-acb9-df558c7dc77a"
+        "36813f84-7fb7-5db1-acb9-df558c7dc77a",
+        "0da37799-708e-5b26-9657-21e4f130ca25",
+        "f2abc113-0853-5a94-9297-9d4b1e866aee",
+        "8e7c41fa-ae94-59b4-855f-81783e63c028",
+        "f6575b76-3b09-5a1a-b7dc-b961e01be24d",
+        "1a21db7d-1f53-533a-8feb-6452aa1840e5",
+        "6b521f89-0993-5865-b297-787d3c4cc040",
+        "82efee4f-b36c-5bd6-bb56-1233dcdf339d",
+        "c23e4f04-de7c-5338-98ca-565ef30b42bd",
+        "2c2bbde3-c5b8-517b-a133-6d8095962303"
       ],
       "specialties": [
         "Rotina diurna",
-        "Companhia"
+        "Higiene",
+        "Companhia",
+        "Plantão em casa"
       ],
       "city": "Florianópolis",
       "state": "SC",
       "region": "Agronômica",
-      "bio": "Leda atende famílias da Grande Florianópolis como cuidadora. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Agronômica.",
+      "bio": "Camila atende famílias da Grande Florianópolis como cuidadora. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Agronômica.",
       "experience": "Atuação demonstrativa de 10 anos com famílias que contratam cuidadora para pessoas idosas.",
       "years_active": 10,
       "services": [
         "Rotina diurna",
+        "Higiene",
         "Companhia",
+        "Plantão em casa",
         "Cuidadora"
       ],
       "education": [
@@ -503,6 +568,7 @@
       ],
       "home_visit": true,
       "in_person": true,
+      "remote_visit": false,
       "availability": "disponivel",
       "schedule": "Plantões de 8 horas",
       "reference_price": 180,
@@ -511,26 +577,37 @@
       "created_at": "2026-01-05T09:00:00-03:00"
     },
     {
-      "id": "686c0149-da8c-5b80-9f5c-8599e71340dc",
-      "name": "Bruno Pacheco",
+      "id": "de5dc0eb-2cd7-586e-84ab-227c5e048508",
+      "name": "Vitória Castro",
+      "photo_url": "/imagens/imagem-fakes/vitoria.jpg",
       "profession": "Acompanhante",
       "category_ids": [
         "d47a5a11-8639-5199-851b-31e3c1a81965",
-        "bea67614-7706-5553-8a3a-f3ec89c7435e"
+        "5f804156-411d-5a07-a298-26c192950021",
+        "820e7670-6582-5573-984e-2664a2f432dc",
+        "bea67614-7706-5553-8a3a-f3ec89c7435e",
+        "3021957b-c130-54df-b8ff-b353ff76fd95",
+        "499b7973-65c3-5e91-b718-061a57648933",
+        "f2abc113-0853-5a94-9297-9d4b1e866aee",
+        "6e08ddd8-6197-56c3-abf2-ab9d7ae82315"
       ],
       "specialties": [
         "Consultas",
-        "Compras"
+        "Passeios",
+        "Mercado e farmácia",
+        "Companhia em trajetos"
       ],
       "city": "São José",
       "state": "SC",
       "region": "Kobrasol",
-      "bio": "Bruno atende famílias da Grande Florianópolis como acompanhante. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Kobrasol.",
+      "bio": "Vitória atende famílias da Grande Florianópolis como acompanhante. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Kobrasol.",
       "experience": "Atuação demonstrativa de 5 anos com famílias que contratam acompanhante para pessoas idosas.",
       "years_active": 5,
       "services": [
         "Consultas",
-        "Compras",
+        "Passeios",
+        "Mercado e farmácia",
+        "Companhia em trajetos",
         "Acompanhante"
       ],
       "education": [
@@ -544,10 +621,12 @@
       ],
       "regions_served": [
         "São José",
-        "Biguaçu"
+        "Biguaçu",
+        "Florianópolis"
       ],
       "home_visit": false,
       "in_person": true,
+      "remote_visit": false,
       "availability": "disponivel",
       "schedule": "Manhãs e tardes",
       "reference_price": 90,
@@ -556,156 +635,35 @@
       "created_at": "2026-01-20T09:00:00-03:00"
     },
     {
-      "id": "a93871ea-6a98-5635-8c0d-ba45ef404755",
-      "name": "Sueli Navarro",
-      "profession": "Acompanhante hospitalar",
+      "id": "a44997e9-4605-5879-be28-eb7939d49e1b",
+      "name": "Helena Rocha",
+      "photo_url": "/imagens/imagem-fakes/helena.avif",
+      "profession": "Motorista",
       "category_ids": [
+        "499b7973-65c3-5e91-b718-061a57648933",
+        "3021957b-c130-54df-b8ff-b353ff76fd95",
+        "b755311b-7360-5797-981d-e84aaba99163",
+        "820e7670-6582-5573-984e-2664a2f432dc",
+        "d47a5a11-8639-5199-851b-31e3c1a81965",
         "1a21db7d-1f53-533a-8feb-6452aa1840e5"
       ],
       "specialties": [
-        "Internação",
-        "Espera de exame"
-      ],
-      "city": "Florianópolis",
-      "state": "SC",
-      "region": "Centro",
-      "bio": "Sueli atende famílias da Grande Florianópolis como acompanhante hospitalar. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
-      "experience": "Atuação demonstrativa de 13 anos com famílias que contratam acompanhante para pessoas idosas.",
-      "years_active": 13,
-      "services": [
-        "Internação",
-        "Espera de exame",
-        "Acompanhante hospitalar"
-      ],
-      "education": [
-        "Formação demonstrativa em acompanhante hospitalar."
-      ],
-      "certifications": [
-        "Certificado demonstrativo. Nenhum registro profissional real."
-      ],
-      "courses": [
-        "Curso demonstrativo de comunicação com famílias."
-      ],
-      "regions_served": [
-        "Hospitais da Grande Florianópolis"
-      ],
-      "home_visit": false,
-      "in_person": true,
-      "availability": "disponivel",
-      "schedule": "Plantões de 12 horas",
-      "reference_price": 220,
-      "price_unit": "diaria",
-      "featured": false,
-      "created_at": "2025-11-22T09:00:00-03:00"
-    },
-    {
-      "id": "7a9f44b9-d90f-55fc-9be9-928d7f4b21e8",
-      "name": "Igor Teles",
-      "profession": "Auxiliar de cuidados",
-      "category_ids": [
-        "0da37799-708e-5b26-9657-21e4f130ca25",
-        "4d7c6581-19c9-5b45-a3ae-b74c1c836cfd"
-      ],
-      "specialties": [
-        "Higiene",
-        "Casa"
-      ],
-      "city": "Palhoça",
-      "state": "SC",
-      "region": "Centro",
-      "bio": "Igor atende famílias da Grande Florianópolis como auxiliar de cuidados. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
-      "experience": "Atuação demonstrativa de 4 anos com famílias que contratam auxiliar para pessoas idosas.",
-      "years_active": 4,
-      "services": [
-        "Higiene",
-        "Casa",
-        "Auxiliar de cuidados"
-      ],
-      "education": [
-        "Formação demonstrativa em auxiliar de cuidados."
-      ],
-      "certifications": [
-        "Certificado demonstrativo. Nenhum registro profissional real."
-      ],
-      "courses": [
-        "Curso demonstrativo de comunicação com famílias."
-      ],
-      "regions_served": [
-        "Palhoça"
-      ],
-      "home_visit": true,
-      "in_person": true,
-      "availability": "disponivel",
-      "schedule": "Meio período",
-      "reference_price": 150,
-      "price_unit": "diaria",
-      "featured": false,
-      "created_at": "2026-02-02T09:00:00-03:00"
-    },
-    {
-      "id": "9899b1b4-ecca-5be8-b36f-d53f73fe8d80",
-      "name": "Vera Luz",
-      "profession": "Acompanhante do dia",
-      "category_ids": [
-        "f2abc113-0853-5a94-9297-9d4b1e866aee",
-        "8e7c41fa-ae94-59b4-855f-81783e63c028"
-      ],
-      "specialties": [
-        "Companhia",
-        "Refeições"
-      ],
-      "city": "Biguaçu",
-      "state": "SC",
-      "region": "Centro",
-      "bio": "Vera atende famílias da Grande Florianópolis como acompanhante do dia. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
-      "experience": "Atuação demonstrativa de 8 anos com famílias que contratam acompanhante para pessoas idosas.",
-      "years_active": 8,
-      "services": [
-        "Companhia",
-        "Refeições",
-        "Acompanhante do dia"
-      ],
-      "education": [
-        "Formação demonstrativa em acompanhante do dia."
-      ],
-      "certifications": [
-        "Certificado demonstrativo. Nenhum registro profissional real."
-      ],
-      "courses": [
-        "Curso demonstrativo de comunicação com famílias."
-      ],
-      "regions_served": [
-        "Biguaçu"
-      ],
-      "home_visit": true,
-      "in_person": true,
-      "availability": "disponivel",
-      "schedule": "Almoço e tarde",
-      "reference_price": 80,
-      "price_unit": "hora",
-      "featured": false,
-      "created_at": "2025-12-14T09:00:00-03:00"
-    },
-    {
-      "id": "d2283af6-8f5e-5dfa-bdf8-b80907bf5e4e",
-      "name": "Marcos Altenburg",
-      "profession": "Motorista",
-      "category_ids": [
-        "499b7973-65c3-5e91-b718-061a57648933"
-      ],
-      "specialties": [
         "Consultas",
-        "Compromissos"
+        "Compromissos",
+        "Transporte adaptado",
+        "Ida e volta com apoio"
       ],
       "city": "Florianópolis",
       "state": "SC",
       "region": "Continente",
-      "bio": "Marcos atende famílias da Grande Florianópolis como motorista. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Continente.",
+      "bio": "Helena atende famílias da Grande Florianópolis como motorista. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Continente.",
       "experience": "Atuação demonstrativa de 16 anos com famílias que contratam motorista para pessoas idosas.",
       "years_active": 16,
       "services": [
         "Consultas",
         "Compromissos",
+        "Transporte adaptado",
+        "Ida e volta com apoio",
         "Motorista"
       ],
       "education": [
@@ -724,6 +682,7 @@
       ],
       "home_visit": false,
       "in_person": true,
+      "remote_visit": false,
       "availability": "disponivel",
       "schedule": "Segunda a sexta, horário comercial",
       "reference_price": 70,
@@ -732,253 +691,40 @@
       "created_at": "2025-09-01T09:00:00-03:00"
     },
     {
-      "id": "d93c6a8c-5fb4-50a6-bd7a-c0ae34196cfb",
-      "name": "Helena Brum",
-      "profession": "Condutora",
+      "id": "8e98002b-de08-5c20-a995-f8f823732eee",
+      "name": "Maria Eduarda Barbosa",
+      "photo_url": "/imagens/imagem-fakes/maria.avif",
+      "profession": "Apoio doméstico",
       "category_ids": [
-        "3021957b-c130-54df-b8ff-b353ff76fd95"
-      ],
-      "specialties": [
-        "Ida e volta de consulta"
-      ],
-      "city": "São José",
-      "state": "SC",
-      "region": "Campinas",
-      "bio": "Helena atende famílias da Grande Florianópolis como condutora. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Campinas.",
-      "experience": "Atuação demonstrativa de 9 anos com famílias que contratam condutora para pessoas idosas.",
-      "years_active": 9,
-      "services": [
-        "Ida e volta de consulta",
-        "Condutora"
-      ],
-      "education": [
-        "Formação demonstrativa em condutora."
-      ],
-      "certifications": [
-        "Certificado demonstrativo. Nenhum registro profissional real."
-      ],
-      "courses": [
-        "Curso demonstrativo de comunicação com famílias."
-      ],
-      "regions_served": [
-        "São José",
-        "Florianópolis"
-      ],
-      "home_visit": false,
-      "in_person": true,
-      "availability": "disponivel",
-      "schedule": "Manhãs",
-      "reference_price": 60,
-      "price_unit": "hora",
-      "featured": false,
-      "created_at": "2026-02-11T09:00:00-03:00"
-    },
-    {
-      "id": "8a4bf567-7560-5596-89b5-75ca3610b764",
-      "name": "Paulo Viana",
-      "profession": "Condutor adaptado",
-      "category_ids": [
-        "b755311b-7360-5797-981d-e84aaba99163",
-        "c8266c74-b53c-59f5-a646-beb8dfe4e461"
-      ],
-      "specialties": [
-        "Cadeira de rodas",
-        "Apoio em casa"
-      ],
-      "city": "Palhoça",
-      "state": "SC",
-      "region": "Pagani",
-      "bio": "Paulo atende famílias da Grande Florianópolis como condutor adaptado. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Pagani.",
-      "experience": "Atuação demonstrativa de 11 anos com famílias que contratam condutor para pessoas idosas.",
-      "years_active": 11,
-      "services": [
-        "Cadeira de rodas",
-        "Apoio em casa",
-        "Condutor adaptado"
-      ],
-      "education": [
-        "Formação demonstrativa em condutor adaptado."
-      ],
-      "certifications": [
-        "Certificado demonstrativo. Nenhum registro profissional real."
-      ],
-      "courses": [
-        "Curso demonstrativo de comunicação com famílias."
-      ],
-      "regions_served": [
-        "Palhoça",
-        "São José"
-      ],
-      "home_visit": true,
-      "in_person": true,
-      "availability": "agenda_limitada",
-      "schedule": "Com agendamento de dois dias",
-      "reference_price": 95,
-      "price_unit": "hora",
-      "featured": false,
-      "created_at": "2025-10-09T09:00:00-03:00"
-    },
-    {
-      "id": "f8507f55-28e5-5a8e-ab41-8995ef2a1b2f",
-      "name": "Júlia Keunecke",
-      "profession": "Acompanhante de trajeto",
-      "category_ids": [
-        "820e7670-6582-5573-984e-2664a2f432dc",
-        "5f804156-411d-5a07-a298-26c192950021"
-      ],
-      "specialties": [
-        "Trajeto",
-        "Passeio curto"
-      ],
-      "city": "Florianópolis",
-      "state": "SC",
-      "region": "Lagoa",
-      "bio": "Júlia atende famílias da Grande Florianópolis como acompanhante de trajeto. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Lagoa.",
-      "experience": "Atuação demonstrativa de 6 anos com famílias que contratam acompanhante para pessoas idosas.",
-      "years_active": 6,
-      "services": [
-        "Trajeto",
-        "Passeio curto",
-        "Acompanhante de trajeto"
-      ],
-      "education": [
-        "Formação demonstrativa em acompanhante de trajeto."
-      ],
-      "certifications": [
-        "Certificado demonstrativo. Nenhum registro profissional real."
-      ],
-      "courses": [
-        "Curso demonstrativo de comunicação com famílias."
-      ],
-      "regions_served": [
-        "Lagoa",
-        "Centro",
-        "Campeche"
-      ],
-      "home_visit": true,
-      "in_person": true,
-      "availability": "disponivel",
-      "schedule": "Tardes",
-      "reference_price": 75,
-      "price_unit": "hora",
-      "featured": false,
-      "created_at": "2026-03-01T09:00:00-03:00"
-    },
-    {
-      "id": "b6fabe39-bc9f-57f3-a830-e03160d1e010",
-      "name": "André Silveira",
-      "profession": "Personal trainer",
-      "category_ids": [
-        "27ee1055-15fd-558c-a386-00b6c01ca2e4",
-        "5e2989fa-0240-5fe8-9777-30cf2f3195ff"
-      ],
-      "specialties": [
-        "Força",
-        "Equilíbrio"
-      ],
-      "city": "Florianópolis",
-      "state": "SC",
-      "region": "Coqueiros",
-      "bio": "André atende famílias da Grande Florianópolis como personal trainer. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Coqueiros.",
-      "experience": "Atuação demonstrativa de 8 anos com famílias que contratam personal para pessoas idosas.",
-      "years_active": 8,
-      "services": [
-        "Força",
-        "Equilíbrio",
-        "Personal trainer"
-      ],
-      "education": [
-        "Formação demonstrativa em personal trainer."
-      ],
-      "certifications": [
-        "Certificado demonstrativo. Nenhum registro profissional real."
-      ],
-      "courses": [
-        "Curso demonstrativo de comunicação com famílias."
-      ],
-      "regions_served": [
-        "Coqueiros",
-        "Centro"
-      ],
-      "home_visit": true,
-      "in_person": true,
-      "availability": "disponivel",
-      "schedule": "Início da manhã",
-      "reference_price": 130,
-      "price_unit": "hora",
-      "featured": false,
-      "created_at": "2025-08-08T09:00:00-03:00"
-    },
-    {
-      "id": "9ef367d4-e5c3-5a13-8866-d743d3a1e77f",
-      "name": "Marina Costa",
-      "profession": "Oficineira",
-      "category_ids": [
-        "1438d128-a55b-5063-a08c-a93e21c96799",
-        "6e08ddd8-6197-56c3-abf2-ab9d7ae82315"
-      ],
-      "specialties": [
-        "Memória",
-        "Jogos"
-      ],
-      "city": "São José",
-      "state": "SC",
-      "region": "Kobrasol",
-      "bio": "Marina atende famílias da Grande Florianópolis como oficineira. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Kobrasol.",
-      "experience": "Atuação demonstrativa de 7 anos com famílias que contratam oficineira para pessoas idosas.",
-      "years_active": 7,
-      "services": [
-        "Memória",
-        "Jogos",
-        "Oficineira"
-      ],
-      "education": [
-        "Formação demonstrativa em oficineira."
-      ],
-      "certifications": [
-        "Certificado demonstrativo. Nenhum registro profissional real."
-      ],
-      "courses": [
-        "Curso demonstrativo de comunicação com famílias."
-      ],
-      "regions_served": [
-        "São José",
-        "Palhoça"
-      ],
-      "home_visit": true,
-      "in_person": true,
-      "availability": "disponivel",
-      "schedule": "Grupos pequenos à tarde",
-      "reference_price": 100,
-      "price_unit": "hora",
-      "featured": true,
-      "created_at": "2026-01-28T09:00:00-03:00"
-    },
-    {
-      "id": "1bcce498-6d4a-5520-9663-980b384a04e7",
-      "name": "Renato Guedes",
-      "profession": "Apoio em casa",
-      "category_ids": [
+        "4d7c6581-19c9-5b45-a3ae-b74c1c836cfd",
         "b92fe089-3747-5389-9cf4-986388c2fb7e",
-        "9c5c3e06-cbf7-5101-a1d3-a1b798b28a64"
+        "8e7c41fa-ae94-59b4-855f-81783e63c028",
+        "bea67614-7706-5553-8a3a-f3ec89c7435e",
+        "0da37799-708e-5b26-9657-21e4f130ca25",
+        "c8266c74-b53c-59f5-a646-beb8dfe4e461",
+        "f2abc113-0853-5a94-9297-9d4b1e866aee"
       ],
       "specialties": [
-        "Celular",
-        "Pequenos reparos"
+        "Organização leve",
+        "Celular e videochamada",
+        "Refeições simples",
+        "Apoio no dia a dia"
       ],
       "city": "Palhoça",
       "state": "SC",
       "region": "Centro",
-      "bio": "Renato atende famílias da Grande Florianópolis como apoio em casa. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
-      "experience": "Atuação demonstrativa de 20 anos com famílias que contratam apoio para pessoas idosas.",
-      "years_active": 20,
+      "bio": "Maria atende famílias da Grande Florianópolis como apoio doméstico. Perfil fictício, criado para demonstrar a busca do SeniorHub. A região de referência é Centro.",
+      "experience": "Atuação demonstrativa de 8 anos com famílias que contratam apoio para pessoas idosas.",
+      "years_active": 8,
       "services": [
-        "Celular",
-        "Pequenos reparos",
-        "Apoio em casa"
+        "Organização leve",
+        "Celular e videochamada",
+        "Refeições simples",
+        "Apoio no dia a dia",
+        "Apoio doméstico"
       ],
       "education": [
-        "Formação demonstrativa em apoio em casa."
+        "Formação demonstrativa em apoio doméstico."
       ],
       "certifications": [
         "Certificado demonstrativo. Nenhum registro profissional real."
@@ -992,12 +738,13 @@
       ],
       "home_visit": true,
       "in_person": true,
+      "remote_visit": true,
       "availability": "disponivel",
-      "schedule": "Manhãs, sob reserva",
+      "schedule": "Manhãs e início da tarde",
       "reference_price": 85,
       "price_unit": "hora",
-      "featured": false,
-      "created_at": "2025-04-19T09:00:00-03:00"
+      "featured": true,
+      "created_at": "2026-01-28T09:00:00-03:00"
     }
   ],
   "categories": [
@@ -1243,6 +990,8 @@
       "state": "SC",
       "address": "Rua das Gaivotas, 120, Agronômica",
       "home_visit": true,
+      "in_person": false,
+      "remote_visit": false,
       "attendance_notes": "Visitas em casa, sem alterar a rotina do fim de semana.",
       "weekdays": [
         "seg",
@@ -1279,6 +1028,8 @@
       "state": "SC",
       "address": "Rua das Gaivotas, 120, Agronômica",
       "home_visit": true,
+      "in_person": false,
+      "remote_visit": false,
       "attendance_notes": "Companhia durante o dia, refeições e caminhada curta.",
       "weekdays": [
         "seg",
@@ -1317,6 +1068,8 @@
       "state": "SC",
       "address": "Avenida Central, 840, Kobrasol",
       "home_visit": false,
+      "in_person": true,
+      "remote_visit": false,
       "attendance_notes": "Levar e buscar em consultas já marcadas.",
       "weekdays": [
         "ter",
@@ -1352,6 +1105,8 @@
       "state": "SC",
       "address": "Rua do Sol, 55, Centro",
       "home_visit": true,
+      "in_person": false,
+      "remote_visit": false,
       "attendance_notes": "Visitas combinadas na residência.",
       "weekdays": [
         "seg",
@@ -1387,6 +1142,8 @@
       "state": "SC",
       "address": "Rua do Porto, 18, Centro",
       "home_visit": false,
+      "in_person": true,
+      "remote_visit": true,
       "attendance_notes": "Tardes de conversa e passeio curto no bairro.",
       "weekdays": [
         "ter",
@@ -1422,6 +1179,8 @@
       "state": "SC",
       "address": "Rua das Gaivotas, 120, Agronômica",
       "home_visit": true,
+      "in_person": true,
+      "remote_visit": true,
       "attendance_notes": "Encontro em casa para organizar as refeições da semana.",
       "weekdays": [
         "sex"
@@ -1456,6 +1215,8 @@
       "state": "SC",
       "address": "Avenida Central, 840, Kobrasol",
       "home_visit": false,
+      "in_person": true,
+      "remote_visit": false,
       "attendance_notes": "Trajeto até o centro de reabilitação.",
       "weekdays": [
         "qua"
@@ -1490,6 +1251,8 @@
       "state": "SC",
       "address": "Rua do Sol, 55, Centro",
       "home_visit": true,
+      "in_person": false,
+      "remote_visit": false,
       "attendance_notes": "Ajustar a rotina da cozinha e do banheiro.",
       "weekdays": [
         "qui"
@@ -1524,6 +1287,8 @@
       "state": "SC",
       "address": "Hospital fictício, Centro",
       "home_visit": false,
+      "in_person": true,
+      "remote_visit": false,
       "attendance_notes": "Presença durante o período de exames. Vaga cancelada.",
       "weekdays": [
         "seg",
@@ -1560,6 +1325,8 @@
       "state": "SC",
       "address": "Rua do Porto, 18, Centro",
       "home_visit": true,
+      "in_person": true,
+      "remote_visit": true,
       "attendance_notes": "Encontros curtos de leitura e jogos.",
       "weekdays": [
         "qua"
@@ -1594,6 +1361,8 @@
       "state": "SC",
       "address": "Avenida Central, 840, Kobrasol",
       "home_visit": true,
+      "in_person": false,
+      "remote_visit": false,
       "attendance_notes": "Sábados, com almoço incluso na rotina.",
       "weekdays": [
         "sab"
@@ -1628,6 +1397,8 @@
       "state": "SC",
       "address": "Rua do Sol, 55, Centro",
       "home_visit": true,
+      "in_person": false,
+      "remote_visit": false,
       "attendance_notes": "Atendimento em casa, uma vez por mês.",
       "weekdays": [
         "sex"
@@ -1649,40 +1420,40 @@
   ],
   "favorites": [
     {
-      "id": "5af05c96-f03a-59b5-8636-7129b600e054",
+      "id": "901b0c2a-0bbf-5aaa-913b-386295eeac2e",
       "client_id": "4fda711a-51cb-502d-a57f-2fb0350ede33",
-      "professional_id": "263d36aa-9e9b-5e37-a884-03631de7c80f",
-      "created_at": "2026-04-03T10:00:00-03:00"
-    },
-    {
-      "id": "db1ac67f-c1d9-5d4f-b9fd-1940a2973a1d",
-      "client_id": "4fda711a-51cb-502d-a57f-2fb0350ede33",
-      "professional_id": "ef5c0fac-59f9-568b-b974-261cb2eacc96",
+      "professional_id": "1271c0aa-92af-528f-b096-300533469630",
       "created_at": "2026-04-04T10:00:00-03:00"
     },
     {
-      "id": "8d8e8b98-fd82-5057-a600-b6a239976be3",
-      "client_id": "4fda711a-51cb-502d-a57f-2fb0350ede33",
-      "professional_id": "9ef367d4-e5c3-5a13-8866-d743d3a1e77f",
-      "created_at": "2026-04-11T10:00:00-03:00"
-    },
-    {
-      "id": "4ce83529-8c93-567b-b110-1d1098baaca4",
+      "id": "e82750f6-1a48-508d-be70-91e1e9e7cc48",
       "client_id": "8dba7d65-7fe2-5069-82cd-3135c4e32e8d",
-      "professional_id": "d2283af6-8f5e-5dfa-bdf8-b80907bf5e4e",
+      "professional_id": "a44997e9-4605-5879-be28-eb7939d49e1b",
       "created_at": "2026-04-09T10:00:00-03:00"
     },
     {
-      "id": "d0df51d8-d5eb-5577-bd1b-9866ff77c3bb",
+      "id": "0e823ae3-bf36-5b3e-995c-02bbfb14eead",
       "client_id": "7f2cf7df-cef7-5dbb-a863-8f1ce892228e",
-      "professional_id": "a63bee47-5691-58f0-8011-539edd9ccf17",
+      "professional_id": "47d00a28-b8d2-510b-8c6b-c5123a48e8f3",
       "created_at": "2026-04-15T10:00:00-03:00"
+    },
+    {
+      "id": "59229832-2731-4eab-b9cb-88161b4d24fa",
+      "client_id": "4fda711a-51cb-502d-a57f-2fb0350ede33",
+      "professional_id": "8e98002b-de08-5c20-a995-f8f823732eee",
+      "created_at": "2026-12-17T22:45:58-03:00"
+    },
+    {
+      "id": "bd643cc0-6203-4465-8b58-2d94e58fe640",
+      "client_id": "4fda711a-51cb-502d-a57f-2fb0350ede33",
+      "professional_id": "9a8e5c35-8dd5-5066-b5e3-91a1fbc8dc92",
+      "created_at": "2026-12-17T22:48:22-03:00"
     }
   ],
   "reviews": [
     {
       "id": "96ca6f0c-b11c-5f07-b993-12f18b64a324",
-      "professional_id": "263d36aa-9e9b-5e37-a884-03631de7c80f",
+      "professional_id": "9a8e5c35-8dd5-5066-b5e3-91a1fbc8dc92",
       "author_name": "Eduardo S.",
       "rating": 5,
       "comment": "Comunicação clara com a família durante a visita.",
@@ -1690,7 +1461,7 @@
     },
     {
       "id": "edce5f6e-5576-571e-8245-569696bdb91e",
-      "professional_id": "263d36aa-9e9b-5e37-a884-03631de7c80f",
+      "professional_id": "9a8e5c35-8dd5-5066-b5e3-91a1fbc8dc92",
       "author_name": "Lívia M.",
       "rating": 5,
       "comment": "Organização boa e postura respeitosa.",
@@ -1698,7 +1469,7 @@
     },
     {
       "id": "526c12d2-04c4-5c62-8c36-15ade1a35f14",
-      "professional_id": "263d36aa-9e9b-5e37-a884-03631de7c80f",
+      "professional_id": "9a8e5c35-8dd5-5066-b5e3-91a1fbc8dc92",
       "author_name": "Renata P.",
       "rating": 4,
       "comment": "A pessoa idosa ficou à vontade com a presença.",
@@ -1706,7 +1477,7 @@
     },
     {
       "id": "b91937b3-3701-5b8c-a2f4-279cb3c4df8a",
-      "professional_id": "263d36aa-9e9b-5e37-a884-03631de7c80f",
+      "professional_id": "9a8e5c35-8dd5-5066-b5e3-91a1fbc8dc92",
       "author_name": "Tiago A.",
       "rating": 5,
       "comment": "Retornou as dúvidas da família no mesmo dia.",
@@ -1714,7 +1485,7 @@
     },
     {
       "id": "2a9e739f-7016-5e1b-a95f-ad03a903eabe",
-      "professional_id": "ef5c0fac-59f9-568b-b974-261cb2eacc96",
+      "professional_id": "1271c0aa-92af-528f-b096-300533469630",
       "author_name": "Beatriz N.",
       "rating": 5,
       "comment": "Pontualidade e calma no atendimento.",
@@ -1722,7 +1493,7 @@
     },
     {
       "id": "4ce8e5fe-1854-5b87-a56f-78f8bbcb30da",
-      "professional_id": "ef5c0fac-59f9-568b-b974-261cb2eacc96",
+      "professional_id": "1271c0aa-92af-528f-b096-300533469630",
       "author_name": "Hugo F.",
       "rating": 5,
       "comment": "Deixou a rotina do dia mais simples.",
@@ -1730,7 +1501,7 @@
     },
     {
       "id": "4c720e21-5a75-5b37-9c43-319865ddd3e3",
-      "professional_id": "ef5c0fac-59f9-568b-b974-261cb2eacc96",
+      "professional_id": "1271c0aa-92af-528f-b096-300533469630",
       "author_name": "Sandra L.",
       "rating": 4,
       "comment": "Perfil fictício: comentário só para demonstrar a nota.",
@@ -1738,7 +1509,7 @@
     },
     {
       "id": "c6a4cdc6-d5b2-54d1-9ccd-292db80c6028",
-      "professional_id": "d2283af6-8f5e-5dfa-bdf8-b80907bf5e4e",
+      "professional_id": "a44997e9-4605-5879-be28-eb7939d49e1b",
       "author_name": "Camila R.",
       "rating": 5,
       "comment": "Chegou no horário combinado e explicou o que faria.",
@@ -1746,7 +1517,7 @@
     },
     {
       "id": "0919189b-e58c-59e0-910c-b9440ab2920b",
-      "professional_id": "d2283af6-8f5e-5dfa-bdf8-b80907bf5e4e",
+      "professional_id": "a44997e9-4605-5879-be28-eb7939d49e1b",
       "author_name": "Eduardo S.",
       "rating": 4,
       "comment": "Comunicação clara com a família durante a visita.",
@@ -1754,7 +1525,7 @@
     },
     {
       "id": "f99bec9f-dd59-5b97-afbd-6d07e6d1d775",
-      "professional_id": "d2283af6-8f5e-5dfa-bdf8-b80907bf5e4e",
+      "professional_id": "a44997e9-4605-5879-be28-eb7939d49e1b",
       "author_name": "Lívia M.",
       "rating": 4,
       "comment": "Organização boa e postura respeitosa.",
@@ -1762,7 +1533,7 @@
     },
     {
       "id": "91ff655a-3d88-50cd-ab62-63381b39240e",
-      "professional_id": "9ef367d4-e5c3-5a13-8866-d743d3a1e77f",
+      "professional_id": "8e98002b-de08-5c20-a995-f8f823732eee",
       "author_name": "Renata P.",
       "rating": 5,
       "comment": "A pessoa idosa ficou à vontade com a presença.",
@@ -1770,7 +1541,7 @@
     },
     {
       "id": "ec2094af-d677-598c-ad21-68e8c648d34e",
-      "professional_id": "9ef367d4-e5c3-5a13-8866-d743d3a1e77f",
+      "professional_id": "8e98002b-de08-5c20-a995-f8f823732eee",
       "author_name": "Tiago A.",
       "rating": 5,
       "comment": "Retornou as dúvidas da família no mesmo dia.",
@@ -1778,7 +1549,7 @@
     },
     {
       "id": "b97efd24-88d8-55d4-a165-8b7e4e00e8d0",
-      "professional_id": "9ef367d4-e5c3-5a13-8866-d743d3a1e77f",
+      "professional_id": "8e98002b-de08-5c20-a995-f8f823732eee",
       "author_name": "Beatriz N.",
       "rating": 5,
       "comment": "Pontualidade e calma no atendimento.",
@@ -1786,7 +1557,7 @@
     },
     {
       "id": "a356b262-8d4f-5c65-8a40-e85004d46969",
-      "professional_id": "649de4a8-0d92-5b0d-837c-b01e801b6a78",
+      "professional_id": "646f3f64-26d4-5d56-8e2d-bf691af255c4",
       "author_name": "Hugo F.",
       "rating": 5,
       "comment": "Deixou a rotina do dia mais simples.",
@@ -1794,7 +1565,7 @@
     },
     {
       "id": "98df1b23-b7ee-5c5d-b4de-32ab4d4cf97b",
-      "professional_id": "649de4a8-0d92-5b0d-837c-b01e801b6a78",
+      "professional_id": "646f3f64-26d4-5d56-8e2d-bf691af255c4",
       "author_name": "Sandra L.",
       "rating": 3,
       "comment": "Perfil fictício: comentário só para demonstrar a nota.",
@@ -1802,7 +1573,7 @@
     },
     {
       "id": "7cac82cd-1f69-5c4c-9688-5cf35310fdee",
-      "professional_id": "a63bee47-5691-58f0-8011-539edd9ccf17",
+      "professional_id": "47d00a28-b8d2-510b-8c6b-c5123a48e8f3",
       "author_name": "Camila R.",
       "rating": 4,
       "comment": "Chegou no horário combinado e explicou o que faria.",
@@ -1810,7 +1581,7 @@
     },
     {
       "id": "af016aea-bbc0-587c-b2a2-ac9cd6496c95",
-      "professional_id": "d6f1e0da-c8d3-54b5-b277-e49f44dd4377",
+      "professional_id": "9df6a634-5b17-552d-adf7-b74a24563b66",
       "author_name": "Eduardo S.",
       "rating": 5,
       "comment": "Comunicação clara com a família durante a visita.",
@@ -1818,7 +1589,7 @@
     },
     {
       "id": "d5f54856-7463-5915-833b-37e29bc977bb",
-      "professional_id": "7967e57f-4bb0-5d9f-872a-ef7634091a35",
+      "professional_id": "b357578f-60a6-5592-8cbd-d0ddeeed7a2a",
       "author_name": "Lívia M.",
       "rating": 4,
       "comment": "Organização boa e postura respeitosa.",
@@ -1826,7 +1597,7 @@
     },
     {
       "id": "37283f64-9d8d-52a1-9c9a-ef183f0b2051",
-      "professional_id": "b0866e76-8bda-5ded-afb9-52ce5015e8a5",
+      "professional_id": "ed6b5f8e-0403-522d-914c-8d6ff1daf58f",
       "author_name": "Renata P.",
       "rating": 5,
       "comment": "A pessoa idosa ficou à vontade com a presença.",
@@ -1834,7 +1605,7 @@
     },
     {
       "id": "5f0b5187-781c-5924-ab39-7b723f25d77b",
-      "professional_id": "292de112-53f5-56cb-9c23-af74d5257875",
+      "professional_id": "19e13f0d-6061-538c-a92c-0f04083694cc",
       "author_name": "Tiago A.",
       "rating": 4,
       "comment": "Retornou as dúvidas da família no mesmo dia.",
@@ -1842,83 +1613,19 @@
     },
     {
       "id": "a73493f0-9a16-50f6-81e1-009715dfc080",
-      "professional_id": "6f71ecb3-2d0e-5be9-bf7a-f701ee59d65f",
+      "professional_id": "de5dc0eb-2cd7-586e-84ab-227c5e048508",
       "author_name": "Beatriz N.",
-      "rating": 3,
+      "rating": 5,
       "comment": "Pontualidade e calma no atendimento.",
       "created_at": "2026-04-22T14:00:00-03:00"
     },
     {
       "id": "863078a2-17d5-5111-8e6f-7d07658be132",
-      "professional_id": "686c0149-da8c-5b80-9f5c-8599e71340dc",
+      "professional_id": "de5dc0eb-2cd7-586e-84ab-227c5e048508",
       "author_name": "Hugo F.",
-      "rating": 5,
+      "rating": 4,
       "comment": "Deixou a rotina do dia mais simples.",
       "created_at": "2026-05-23T14:00:00-03:00"
-    },
-    {
-      "id": "39eb692d-3995-5477-98d1-0736be101ac7",
-      "professional_id": "a93871ea-6a98-5635-8c0d-ba45ef404755",
-      "author_name": "Sandra L.",
-      "rating": 4,
-      "comment": "Perfil fictício: comentário só para demonstrar a nota.",
-      "created_at": "2026-06-24T14:00:00-03:00"
-    },
-    {
-      "id": "1e9405df-12b1-53c0-bc69-727250870117",
-      "professional_id": "7a9f44b9-d90f-55fc-9be9-928d7f4b21e8",
-      "author_name": "Camila R.",
-      "rating": 4,
-      "comment": "Chegou no horário combinado e explicou o que faria.",
-      "created_at": "2026-07-25T14:00:00-03:00"
-    },
-    {
-      "id": "ad044761-9c88-558c-a129-161debe2ff3b",
-      "professional_id": "9899b1b4-ecca-5be8-b36f-d53f73fe8d80",
-      "author_name": "Eduardo S.",
-      "rating": 5,
-      "comment": "Comunicação clara com a família durante a visita.",
-      "created_at": "2026-08-26T14:00:00-03:00"
-    },
-    {
-      "id": "4da901da-673c-51e4-af4b-e39fea3d8722",
-      "professional_id": "d93c6a8c-5fb4-50a6-bd7a-c0ae34196cfb",
-      "author_name": "Lívia M.",
-      "rating": 4,
-      "comment": "Organização boa e postura respeitosa.",
-      "created_at": "2026-09-27T14:00:00-03:00"
-    },
-    {
-      "id": "65c9e2f1-b6ee-5ffa-a650-c09db85f62f4",
-      "professional_id": "8a4bf567-7560-5596-89b5-75ca3610b764",
-      "author_name": "Renata P.",
-      "rating": 5,
-      "comment": "A pessoa idosa ficou à vontade com a presença.",
-      "created_at": "2026-01-01T14:00:00-03:00"
-    },
-    {
-      "id": "271f9eca-5023-5bf2-ae7e-db5f6b9cfaf2",
-      "professional_id": "f8507f55-28e5-5a8e-ab41-8995ef2a1b2f",
-      "author_name": "Tiago A.",
-      "rating": 4,
-      "comment": "Retornou as dúvidas da família no mesmo dia.",
-      "created_at": "2026-02-02T14:00:00-03:00"
-    },
-    {
-      "id": "09546463-490e-551d-a766-e6738507c548",
-      "professional_id": "b6fabe39-bc9f-57f3-a830-e03160d1e010",
-      "author_name": "Beatriz N.",
-      "rating": 5,
-      "comment": "Pontualidade e calma no atendimento.",
-      "created_at": "2026-03-03T14:00:00-03:00"
-    },
-    {
-      "id": "fa248132-fee0-5e6e-9c4d-7ddbdf09dc50",
-      "professional_id": "1bcce498-6d4a-5520-9663-980b384a04e7",
-      "author_name": "Hugo F.",
-      "rating": 4,
-      "comment": "Deixou a rotina do dia mais simples.",
-      "created_at": "2026-04-04T14:00:00-03:00"
     }
   ]
 }

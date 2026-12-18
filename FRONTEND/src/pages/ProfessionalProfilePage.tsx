@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
+import { AttendancePills } from "../components/AttendancePills.tsx"
+import { CategoryBadge } from "../components/CategoryBadge.tsx"
 import { Monogram } from "../components/Monogram.tsx"
 import { useSession } from "../contexts/Session.tsx"
 import { useToast } from "../contexts/Toast.tsx"
 import { api } from "../services/api.ts"
-import { availabilityLabel, formatDate, priceLabel } from "../services/format.ts"
+import { attendanceSummary, availabilityLabel, formatDate, priceLabel } from "../services/format.ts"
 import type { ProfessionalDetail } from "../types/api.ts"
 import ui from "../styles/ui.module.css"
 
@@ -51,8 +53,9 @@ export function ProfessionalProfilePage() {
     <div className={`${ui.wrap} ${ui.page} ${ui.stack}`}>
       <p className={ui.banner}>Perfil demonstrativo. Pessoa fictícia, sem registro profissional real.</p>
       <section className={`${ui.card} ${ui.pro}`}>
-        <Monogram name={profile.name} id={profile.id} />
+        <Monogram name={profile.name} id={profile.id} photoUrl={profile.photo_url} />
         <div className={ui.stack}>
+          <CategoryBadge group={profile.category_group} label={profile.category_name} />
           <h1 className={ui.h1}>{profile.name}</h1>
           <p className={ui.mute}>{profile.profession} · {profile.city}, {profile.state} · {profile.region}</p>
           <p>
@@ -62,10 +65,9 @@ export function ProfessionalProfilePage() {
           <p className={ui.price}>{priceLabel(profile.reference_price, profile.price_unit)}</p>
           <div className={ui.row}>
             <span className={ui.pill}>{availabilityLabel(profile.availability)}</span>
-            {profile.home_visit ? <span className={ui.pill}>Domiciliar</span> : null}
-            {profile.in_person ? <span className={ui.pill}>Presencial</span> : null}
+            <span className={ui.mute}>{attendanceSummary(profile)}</span>
           </div>
-          <div className={ui.row}>
+          <div className={`${ui.row} ${ui.actionStack}`}>
             <button className={`${ui.btn} ${ui.primary}`} type="button" onClick={() => toast.push("Mensagem demonstrativa. Nesta versão o contato não é enviado.")}>
               Entrar em contato
             </button>
@@ -103,7 +105,7 @@ export function ProfessionalProfilePage() {
         <h2 className={ui.h2}>Atendimento</h2>
         <p>Regiões: {profile.regions_served.join(", ")}</p>
         <p>Horários: {profile.schedule}</p>
-        <p>{profile.home_visit ? "Atende em domicílio." : "Não atende em domicílio."} {profile.in_person ? "Atende presencialmente." : ""}</p>
+        <AttendancePills modes={profile} />
       </section>
       <section className={ui.stack}>
         <h2 className={ui.h2}>Avaliações</h2>

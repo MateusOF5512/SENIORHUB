@@ -3,8 +3,9 @@ import { Link, useNavigate, useParams } from "react-router-dom"
 import { ElderlyForm } from "../components/ElderlyForm.tsx"
 import { useSession } from "../contexts/Session.tsx"
 import { api } from "../services/api.ts"
-import { WEEKDAYS, money, weekdayLabel } from "../services/format.ts"
+import { WEEKDAYS, attendanceSummary, money, weekdayLabel } from "../services/format.ts"
 import type { Category, Elderly, ElderlyWrite, JobWrite } from "../types/api.ts"
+import pub from "../styles/publishJob.module.css"
 import ui from "../styles/ui.module.css"
 
 type Draft = {
@@ -19,6 +20,8 @@ type Draft = {
   state: string
   address: string
   home_visit: boolean
+  in_person: boolean
+  remote_visit: boolean
   attendance_notes: string
   weekdays: string[]
   schedule: string
@@ -45,6 +48,8 @@ const blank: Draft = {
   state: "SC",
   address: "",
   home_visit: false,
+  in_person: true,
+  remote_visit: false,
   attendance_notes: "",
   weekdays: [],
   schedule: "",
@@ -61,6 +66,14 @@ const blank: Draft = {
 
 const steps = ["Informações", "Atendimento", "Jornada", "Remuneração", "Revisão"]
 
+const stepHints = [
+  "Título, categoria e o que você precisa.",
+  "Para quem é a vaga e onde acontece.",
+  "Dias, horários e duração.",
+  "Valor e forma de pagamento.",
+  "Confira tudo antes de publicar.",
+]
+
 function validate(step: number, draft: Draft) {
   const errors: Record<string, string> = {}
   if (step === 0) {
@@ -76,6 +89,9 @@ function validate(step: number, draft: Draft) {
     if (draft.city.trim().length < 2) errors.city = "Informe a cidade."
     if (draft.state.trim().length !== 2) errors.state = "Use a sigla do estado, com 2 letras."
     if (draft.address.trim().length < 5) errors.address = "Informe o endereço de atendimento."
+    if (!draft.home_visit && !draft.in_person && !draft.remote_visit) {
+      errors.attendance_modes = "Marque pelo menos uma forma de atendimento."
+    }
   }
   if (step === 2) {
     if (draft.weekdays.length === 0) errors.weekdays = "Marque ao menos um dia."
@@ -107,6 +123,8 @@ function payload(draft: Draft, clientId: string): JobWrite {
     state: draft.state.trim().toUpperCase(),
     address: draft.address.trim(),
     home_visit: draft.home_visit,
+    in_person: draft.in_person,
+    remote_visit: draft.remote_visit,
     attendance_notes: draft.attendance_notes.trim(),
     weekdays: draft.weekdays,
     schedule: draft.schedule.trim(),
@@ -166,6 +184,8 @@ export function PublishJobPage() {
         state: job.state,
         address: job.address,
         home_visit: job.home_visit,
+        in_person: job.in_person,
+        remote_visit: job.remote_visit,
         attendance_notes: job.attendance_notes,
         weekdays: job.weekdays,
         schedule: job.schedule,
@@ -273,193 +293,345 @@ export function PublishJobPage() {
 
   if (ready && !clientId) {
     return (
-      <div className={`${ui.wrap} ${ui.page}`}>
-        <p>Entre com uma conta demonstrativa para publicar.</p>
-        <Link to="/entrar">Entrar</Link>
+      <div className={pub.shell}>
+        <div className={pub.panel}>
+          <h1 className={ui.h1}>{editing ? "Editar vaga" : "Publicar vaga"}</h1>
+          <p className={pub.panelHint}>Entre com uma conta demonstrativa para publicar vagas e gerenciar sua família.</p>
+          <Link className={`${ui.btn} ${ui.primary}`} to="/entrar" style={{ marginTop: 20 }}>
+            Entrar
+          </Link>
+        </div>
       </div>
     )
   }
-  if (!loaded) return <div className={`${ui.wrap} ${ui.page}`}><p role="status">Carregando…</p></div>
+  if (!loaded) {
+    return (
+      <div className={pub.shell}>
+        <p role="status" className={ui.mute}>Carregando…</p>
+      </div>
+    )
+  }
 
   const categoryName = categories.find((item) => item.id === draft.category_id)?.name ?? "—"
   const selectedPeople = people.filter((person) => draft.elderly_ids.includes(person.id))
 
+  const progress = ((step + 1) / steps.length) * 100
+
   return (
-    <div className={`${ui.wrap} ${ui.page} ${ui.stack}`}>
-      <h1 className={ui.h1}>{editing ? "Editar vaga" : "Publicar vaga"}</h1>
-      <ol className={ui.steps}>
-        {steps.map((label, index) => (
-          <li key={label}>
-            <button className={`${ui.step} ${index === step ? ui.stepOn : ""}`} type="button" onClick={() => index < step && setStep(index)}>
-              {index + 1}. {label}
-            </button>
-          </li>
-        ))}
-      </ol>
+    <div className={pub.shell}>
+      <header>
+        <p className={ui.kicker}>Vagas</p>
+        <h1 className={ui.h1}>{editing ? "Editar vaga" : "Publicar vaga"}</h1>
+        <p className={pub.lead}>
+          {editing
+            ? "Atualize os dados da vaga em poucos passos."
+            : "Descreva o que você precisa. Profissionais demonstrativos podem ver o anúncio na listagem."}
+        </p>
+      </header>
 
-      {step === 0 ? (
-        <div className={ui.stack}>
-          <label className={ui.field}>Título da vaga
-            <input className={ui.input} value={draft.title} onChange={(event) => set("title", event.target.value)} />
-            {errors.title ? <small className={ui.error}>{errors.title}</small> : null}
-          </label>
-          <label className={ui.field}>Categoria
-            <select className={ui.select} value={draft.category_id} onChange={(event) => set("category_id", event.target.value)}>
-              <option value="">Escolher</option>
-              {categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-            </select>
-            {errors.category_id ? <small className={ui.error}>{errors.category_id}</small> : null}
-          </label>
-          <label className={ui.field}>Especialidade
-            <input className={ui.input} value={draft.specialty} onChange={(event) => set("specialty", event.target.value)} />
-            {errors.specialty ? <small className={ui.error}>{errors.specialty}</small> : null}
-          </label>
-          <label className={ui.field}>Tipo de profissional
-            <input className={ui.input} value={draft.professional_type} onChange={(event) => set("professional_type", event.target.value)} />
-            {errors.professional_type ? <small className={ui.error}>{errors.professional_type}</small> : null}
-          </label>
-          <label className={ui.field}>Descrição
-            <textarea className={ui.area} value={draft.description} onChange={(event) => set("description", event.target.value)} />
-            {errors.description ? <small className={ui.error}>{errors.description}</small> : null}
-          </label>
+      <nav className={pub.stepper} aria-label="Etapas do formulário">
+        <div className={pub.progress} aria-hidden="true">
+          <div className={pub.progressBar} style={{ width: `${progress}%` }} />
         </div>
-      ) : null}
-
-      {step === 1 ? (
-        <div className={ui.stack}>
-          <div>
-            <strong>Para quem</strong>
-            <div className={ui.chips} style={{ marginTop: 8 }}>
-              {people.map((person) => (
-                <button key={person.id} type="button" className={ui.chip} aria-pressed={draft.elderly_ids.includes(person.id)} onClick={() => togglePerson(person)}>
-                  {person.full_name.split(" ")[0]}, {person.age ?? "—"}
-                </button>
-              ))}
-            </div>
-            {errors.elderly_ids ? <p className={ui.error}>{errors.elderly_ids}</p> : null}
-            <button className={`${ui.btn} ${ui.quiet}`} type="button" onClick={() => setCreatingPerson((value) => !value)}>
-              {creatingPerson ? "Fechar cadastro" : "Cadastrar pessoa"}
-            </button>
-          </div>
-          {creatingPerson ? <ElderlyForm submitLabel="Salvar familiar" onSubmit={addPerson} /> : null}
-          <p className={ui.mute}>Cidade e endereço vêm do cadastro. Mudar aqui não altera a ficha da pessoa.</p>
-          <div className={ui.grid2}>
-            <label className={ui.field}>Quantidade de idosos
-              <input className={ui.input} type="number" min={1} max={10} value={draft.elderly_count} onChange={(event) => set("elderly_count", Number(event.target.value))} />
-              {errors.elderly_count ? <small className={ui.error}>{errors.elderly_count}</small> : null}
-            </label>
-            <label className={ui.check}>
-              <input type="checkbox" checked={draft.home_visit} onChange={(event) => set("home_visit", event.target.checked)} />
-              Atendimento domiciliar
-            </label>
-            <label className={ui.field}>Cidade
-              <input className={ui.input} value={draft.city} onChange={(event) => set("city", event.target.value)} />
-              {errors.city ? <small className={ui.error}>{errors.city}</small> : null}
-            </label>
-            <label className={ui.field}>Estado
-              <input className={ui.input} maxLength={2} value={draft.state} onChange={(event) => set("state", event.target.value)} />
-              {errors.state ? <small className={ui.error}>{errors.state}</small> : null}
-            </label>
-          </div>
-          <label className={ui.field}>Endereço do atendimento
-            <input className={ui.input} value={draft.address} onChange={(event) => set("address", event.target.value)} />
-            {errors.address ? <small className={ui.error}>{errors.address}</small> : null}
-          </label>
-          <label className={ui.field}>Informações desta vaga
-            <textarea className={ui.area} value={draft.attendance_notes} onChange={(event) => set("attendance_notes", event.target.value)} />
-          </label>
-        </div>
-      ) : null}
-
-      {step === 2 ? (
-        <div className={ui.stack}>
-          <div className={ui.chips}>
-            {WEEKDAYS.map(([code, label]) => (
-              <button key={code} type="button" className={ui.chip} aria-pressed={draft.weekdays.includes(code)} onClick={() => toggleWeekday(code)}>
-                {label}
+        <p className={pub.mobileStep}>
+          Passo {step + 1} de {steps.length} · {steps[step]}
+        </p>
+        <ol className={pub.steps}>
+          {steps.map((label, index) => (
+            <li
+              key={label}
+              className={`${pub.stepItem} ${index === step ? pub.stepOn : ""} ${index < step ? pub.stepDone : ""}`}
+            >
+              <button
+                type="button"
+                className={pub.stepBtn}
+                data-clickable={index < step ? "true" : "false"}
+                aria-current={index === step ? "step" : undefined}
+                onClick={() => index < step && setStep(index)}
+              >
+                <span className={pub.stepNum}>{index + 1}</span>
+                <span className={pub.stepLabel}>{label}</span>
               </button>
-            ))}
-          </div>
-          {errors.weekdays ? <p className={ui.error}>{errors.weekdays}</p> : null}
-          <div className={ui.grid2}>
-            <label className={ui.field}>Horários
-              <input className={ui.input} value={draft.schedule} onChange={(event) => set("schedule", event.target.value)} />
-              {errors.schedule ? <small className={ui.error}>{errors.schedule}</small> : null}
-            </label>
-            <label className={ui.field}>Carga horária
-              <input className={ui.input} value={draft.workload} onChange={(event) => set("workload", event.target.value)} />
-              {errors.workload ? <small className={ui.error}>{errors.workload}</small> : null}
-            </label>
-            <label className={ui.field}>Frequência
-              <input className={ui.input} value={draft.frequency} onChange={(event) => set("frequency", event.target.value)} />
-              {errors.frequency ? <small className={ui.error}>{errors.frequency}</small> : null}
-            </label>
-            <label className={ui.field}>Data de início
-              <input className={ui.input} type="date" value={draft.start_date} onChange={(event) => set("start_date", event.target.value)} />
-              {errors.start_date ? <small className={ui.error}>{errors.start_date}</small> : null}
-            </label>
-          </div>
-          <label className={ui.field}>Duração estimada
-            <input className={ui.input} value={draft.duration} onChange={(event) => set("duration", event.target.value)} />
-            {errors.duration ? <small className={ui.error}>{errors.duration}</small> : null}
-          </label>
-        </div>
-      ) : null}
-
-      {step === 3 ? (
-        <div className={ui.grid2}>
-          <label className={ui.field}>Valor estimado
-            <input className={ui.input} inputMode="decimal" value={draft.estimated_value} onChange={(event) => set("estimated_value", event.target.value)} />
-            {errors.estimated_value ? <small className={ui.error}>{errors.estimated_value}</small> : null}
-          </label>
-          <label className={ui.field}>Unidade
-            <select className={ui.select} value={draft.price_unit} onChange={(event) => set("price_unit", event.target.value)}>
-              <option value="hora">Por hora</option>
-              <option value="diaria">Por diária</option>
-              <option value="servico">Por serviço</option>
-            </select>
-          </label>
-          <label className={ui.field}>Forma de pagamento pretendida
-            <input className={ui.input} value={draft.payment_method} onChange={(event) => set("payment_method", event.target.value)} />
-            {errors.payment_method ? <small className={ui.error}>{errors.payment_method}</small> : null}
-          </label>
-          <label className={ui.field}>Requisitos
-            <input className={ui.input} value={draft.requirements} onChange={(event) => set("requirements", event.target.value)} />
-          </label>
-          <label className={ui.field}>Condições adicionais
-            <input className={ui.input} value={draft.benefits} onChange={(event) => set("benefits", event.target.value)} />
-          </label>
-        </div>
-      ) : null}
+            </li>
+          ))}
+        </ol>
+      </nav>
 
       {step === 4 ? (
-        <form className={ui.stack} onSubmit={(event) => void publish(event)}>
-          <dl className={ui.dl}>
-            <dt>Título</dt><dd>{draft.title}</dd>
-            <dt>Categoria</dt><dd>{categoryName} · {draft.specialty}</dd>
-            <dt>Profissional</dt><dd>{draft.professional_type}</dd>
-            <dt>Descrição</dt><dd>{draft.description}</dd>
-            <dt>Pessoas</dt><dd>{selectedPeople.map((person) => person.full_name.split(" ")[0]).join(", ") || "—"} · {draft.elderly_count}</dd>
-            <dt>Lugar</dt><dd>{draft.address}, {draft.city}/{draft.state.toUpperCase()} · {draft.home_visit ? "Domiciliar" : "Presencial"}</dd>
-            <dt>Jornada</dt><dd>{draft.weekdays.map(weekdayLabel).join(", ")} · {draft.schedule} · {draft.frequency}</dd>
-            <dt>Início</dt><dd>{draft.start_date} · {draft.duration} · {draft.workload}</dd>
-            <dt>Valor</dt><dd>{money(Number(draft.estimated_value.replace(",", ".")) || 0)} · {draft.price_unit} · {draft.payment_method}</dd>
-          </dl>
-          <div className={ui.row}>
-            <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep(0)}>Editar informações</button>
-            <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep(1)}>Editar atendimento</button>
-            <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep(2)}>Editar jornada</button>
-            <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep(3)}>Editar remuneração</button>
+        <form className={pub.panel} onSubmit={(event) => void publish(event)}>
+          <h2 className={pub.panelTitle}>{steps[step]}</h2>
+          <p className={pub.panelHint}>{stepHints[step]}</p>
+          <div className={`${pub.panelBody} ${pub.review}`}>
+            <section className={pub.reviewBlock}>
+              <h3>Vaga</h3>
+              <p>
+                <strong>{draft.title}</strong>
+                <br />
+                {categoryName} · {draft.specialty} · {draft.professional_type}
+              </p>
+              <p style={{ marginTop: 10 }}>{draft.description}</p>
+            </section>
+            <section className={pub.reviewBlock}>
+              <h3>Atendimento</h3>
+              <p>
+                {selectedPeople.map((person) => person.full_name.split(" ")[0]).join(", ") || "—"} · {draft.elderly_count}{" "}
+                {draft.elderly_count === 1 ? "pessoa" : "pessoas"}
+                <br />
+                {draft.address}, {draft.city}/{draft.state.toUpperCase()} · {attendanceSummary(draft)}
+              </p>
+              {draft.attendance_notes ? <p style={{ marginTop: 10 }}>{draft.attendance_notes}</p> : null}
+            </section>
+            <section className={pub.reviewBlock}>
+              <h3>Jornada</h3>
+              <p>
+                {draft.weekdays.map(weekdayLabel).join(", ")} · {draft.schedule}
+                <br />
+                {draft.frequency} · início {draft.start_date} · {draft.duration} ({draft.workload})
+              </p>
+            </section>
+            <section className={pub.reviewBlock}>
+              <h3>Remuneração</h3>
+              <p>
+                {money(Number(draft.estimated_value.replace(",", ".")) || 0)} · {draft.price_unit} · {draft.payment_method}
+              </p>
+              {draft.requirements || draft.benefits ? (
+                <p style={{ marginTop: 10 }}>
+                  {[draft.requirements, draft.benefits].filter(Boolean).join(" · ")}
+                </p>
+              ) : null}
+            </section>
+            <div className={pub.editRow}>
+              <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep(0)}>Informações</button>
+              <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep(1)}>Atendimento</button>
+              <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep(2)}>Jornada</button>
+              <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep(3)}>Remuneração</button>
+            </div>
           </div>
           {formError ? <p className={ui.error}>{formError}</p> : null}
-          <button className={`${ui.btn} ${ui.primary}`} type="submit" disabled={pending} style={{ justifySelf: "start" }}>
-            {pending ? "Salvando…" : editing ? "Salvar alterações" : "Publicar vaga"}
-          </button>
+          <div className={`${pub.actions} ${pub.actionsEnd}`}>
+            <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep(3)}>Voltar</button>
+            <button className={`${ui.btn} ${ui.primary}`} type="submit" disabled={pending}>
+              {pending ? "Salvando…" : editing ? "Salvar alterações" : "Publicar vaga"}
+            </button>
+          </div>
         </form>
       ) : (
-        <div className={ui.row}>
-          {step > 0 ? <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep((current) => current - 1)}>Voltar</button> : null}
-          <button className={`${ui.btn} ${ui.primary}`} type="button" onClick={next}>Continuar</button>
+        <div className={pub.panel}>
+          <h2 className={pub.panelTitle}>{steps[step]}</h2>
+          <p className={pub.panelHint}>{stepHints[step]}</p>
+
+          {step === 0 ? (
+            <div className={pub.panelBody}>
+              <label className={ui.field}>
+                Título da vaga
+                <input
+                  className={ui.input}
+                  placeholder="Ex.: Fisioterapia em casa para minha mãe"
+                  value={draft.title}
+                  onChange={(event) => set("title", event.target.value)}
+                />
+                {errors.title ? <small className={ui.error}>{errors.title}</small> : null}
+              </label>
+              <label className={ui.field}>
+                Categoria
+                <select className={ui.select} value={draft.category_id} onChange={(event) => set("category_id", event.target.value)}>
+                  <option value="">Escolher categoria</option>
+                  {categories.map((item) => (
+                    <option key={item.id} value={item.id}>{item.name}</option>
+                  ))}
+                </select>
+                {errors.category_id ? <small className={ui.error}>{errors.category_id}</small> : null}
+              </label>
+              <div className={ui.grid2}>
+                <label className={ui.field}>
+                  Especialidade
+                  <input className={ui.input} placeholder="Mobilidade, companhia…" value={draft.specialty} onChange={(event) => set("specialty", event.target.value)} />
+                  {errors.specialty ? <small className={ui.error}>{errors.specialty}</small> : null}
+                </label>
+                <label className={ui.field}>
+                  Tipo de profissional
+                  <input className={ui.input} placeholder="Fisioterapeuta, cuidador…" value={draft.professional_type} onChange={(event) => set("professional_type", event.target.value)} />
+                  {errors.professional_type ? <small className={ui.error}>{errors.professional_type}</small> : null}
+                </label>
+              </div>
+              <label className={ui.field}>
+                Descrição
+                <textarea
+                  className={ui.area}
+                  placeholder="Conte a rotina, o que importa para a família e o que espera do profissional."
+                  value={draft.description}
+                  onChange={(event) => set("description", event.target.value)}
+                />
+                {errors.description ? <small className={ui.error}>{errors.description}</small> : null}
+              </label>
+            </div>
+          ) : null}
+
+          {step === 1 ? (
+            <div className={pub.panelBody}>
+              <section className={pub.section}>
+                <h3 className={pub.sectionTitle}>Para quem</h3>
+                <p className={pub.sectionHint}>Selecione quem será atendido nesta vaga.</p>
+                <div className={ui.chips}>
+                  {people.map((person) => (
+                    <button
+                      key={person.id}
+                      type="button"
+                      className={ui.chip}
+                      aria-pressed={draft.elderly_ids.includes(person.id)}
+                      onClick={() => togglePerson(person)}
+                    >
+                      {person.full_name.split(" ")[0]}, {person.age ?? "—"} anos
+                    </button>
+                  ))}
+                </div>
+                {errors.elderly_ids ? <p className={ui.error}>{errors.elderly_ids}</p> : null}
+                <button className={`${ui.btn} ${ui.quiet}`} type="button" onClick={() => setCreatingPerson((value) => !value)}>
+                  {creatingPerson ? "Fechar cadastro" : "+ Cadastrar familiar"}
+                </button>
+              </section>
+              {creatingPerson ? <ElderlyForm submitLabel="Salvar familiar" onSubmit={addPerson} /> : null}
+              <p className={ui.mute}>Cidade e endereço vêm do cadastro. Mudar aqui não altera a ficha da pessoa.</p>
+              <div className={ui.grid2}>
+                <label className={ui.field}>
+                  Quantidade de idosos
+                  <input className={ui.input} type="number" min={1} max={10} value={draft.elderly_count} onChange={(event) => set("elderly_count", Number(event.target.value))} />
+                  {errors.elderly_count ? <small className={ui.error}>{errors.elderly_count}</small> : null}
+                </label>
+              <section className={pub.section}>
+                <h3 className={pub.sectionTitle}>Forma de atendimento</h3>
+                <p className={pub.sectionHint}>Pode marcar mais de uma opção.</p>
+                <div className={ui.chips}>
+                  <button
+                    type="button"
+                    className={ui.chip}
+                    aria-pressed={draft.home_visit}
+                    onClick={() => set("home_visit", !draft.home_visit)}
+                  >
+                    Domiciliar
+                  </button>
+                  <button
+                    type="button"
+                    className={ui.chip}
+                    aria-pressed={draft.in_person}
+                    onClick={() => set("in_person", !draft.in_person)}
+                  >
+                    Presencial
+                  </button>
+                  <button
+                    type="button"
+                    className={ui.chip}
+                    aria-pressed={draft.remote_visit}
+                    onClick={() => set("remote_visit", !draft.remote_visit)}
+                  >
+                    Remoto
+                  </button>
+                </div>
+                {errors.attendance_modes ? <p className={ui.error}>{errors.attendance_modes}</p> : null}
+              </section>
+                <label className={ui.field}>
+                  Cidade
+                  <input className={ui.input} value={draft.city} onChange={(event) => set("city", event.target.value)} />
+                  {errors.city ? <small className={ui.error}>{errors.city}</small> : null}
+                </label>
+                <label className={ui.field}>
+                  Estado
+                  <input className={ui.input} maxLength={2} value={draft.state} onChange={(event) => set("state", event.target.value)} />
+                  {errors.state ? <small className={ui.error}>{errors.state}</small> : null}
+                </label>
+              </div>
+              <label className={ui.field}>
+                Endereço do atendimento
+                <input className={ui.input} value={draft.address} onChange={(event) => set("address", event.target.value)} />
+                {errors.address ? <small className={ui.error}>{errors.address}</small> : null}
+              </label>
+              <label className={ui.field}>
+                Informações desta vaga
+                <textarea className={ui.area} placeholder="Detalhes que ajudam o profissional a entender o contexto." value={draft.attendance_notes} onChange={(event) => set("attendance_notes", event.target.value)} />
+              </label>
+            </div>
+          ) : null}
+
+          {step === 2 ? (
+            <div className={pub.panelBody}>
+              <section className={pub.section}>
+                <h3 className={pub.sectionTitle}>Dias da semana</h3>
+                <div className={ui.chips}>
+                  {WEEKDAYS.map(([code, label]) => (
+                    <button key={code} type="button" className={ui.chip} aria-pressed={draft.weekdays.includes(code)} onClick={() => toggleWeekday(code)}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {errors.weekdays ? <p className={ui.error}>{errors.weekdays}</p> : null}
+              </section>
+              <div className={ui.grid2}>
+                <label className={ui.field}>
+                  Horários
+                  <input className={ui.input} placeholder="08:30–10:00" value={draft.schedule} onChange={(event) => set("schedule", event.target.value)} />
+                  {errors.schedule ? <small className={ui.error}>{errors.schedule}</small> : null}
+                </label>
+                <label className={ui.field}>
+                  Carga horária
+                  <input className={ui.input} placeholder="4h por semana" value={draft.workload} onChange={(event) => set("workload", event.target.value)} />
+                  {errors.workload ? <small className={ui.error}>{errors.workload}</small> : null}
+                </label>
+                <label className={ui.field}>
+                  Frequência
+                  <input className={ui.input} placeholder="3 vezes por semana" value={draft.frequency} onChange={(event) => set("frequency", event.target.value)} />
+                  {errors.frequency ? <small className={ui.error}>{errors.frequency}</small> : null}
+                </label>
+                <label className={ui.field}>
+                  Data de início
+                  <input className={ui.input} type="date" value={draft.start_date} onChange={(event) => set("start_date", event.target.value)} />
+                  {errors.start_date ? <small className={ui.error}>{errors.start_date}</small> : null}
+                </label>
+              </div>
+              <label className={ui.field}>
+                Duração estimada
+                <input className={ui.input} placeholder="2 meses, contínuo…" value={draft.duration} onChange={(event) => set("duration", event.target.value)} />
+                {errors.duration ? <small className={ui.error}>{errors.duration}</small> : null}
+              </label>
+            </div>
+          ) : null}
+
+          {step === 3 ? (
+            <div className={`${pub.panelBody} ${ui.grid2}`}>
+              <label className={ui.field}>
+                Valor estimado
+                <input className={ui.input} inputMode="decimal" placeholder="140" value={draft.estimated_value} onChange={(event) => set("estimated_value", event.target.value)} />
+                {errors.estimated_value ? <small className={ui.error}>{errors.estimated_value}</small> : null}
+              </label>
+              <label className={ui.field}>
+                Unidade
+                <select className={ui.select} value={draft.price_unit} onChange={(event) => set("price_unit", event.target.value)}>
+                  <option value="hora">Por hora</option>
+                  <option value="diaria">Por diária</option>
+                  <option value="servico">Por serviço</option>
+                </select>
+              </label>
+              <label className={ui.field}>
+                Forma de pagamento
+                <input className={ui.input} placeholder="Pix, transferência…" value={draft.payment_method} onChange={(event) => set("payment_method", event.target.value)} />
+                {errors.payment_method ? <small className={ui.error}>{errors.payment_method}</small> : null}
+              </label>
+              <label className={ui.field}>
+                Requisitos
+                <input className={ui.input} placeholder="Experiência com idosos, referências…" value={draft.requirements} onChange={(event) => set("requirements", event.target.value)} />
+              </label>
+              <label className={ui.field} style={{ gridColumn: "1 / -1" }}>
+                Condições adicionais
+                <input className={ui.input} placeholder="Intervalo, almoço, materiais…" value={draft.benefits} onChange={(event) => set("benefits", event.target.value)} />
+              </label>
+            </div>
+          ) : null}
+
+          <div className={`${pub.actions} ${step === 0 ? pub.actionsEnd : ""}`}>
+            {step > 0 ? (
+              <button className={`${ui.btn} ${ui.ghost}`} type="button" onClick={() => setStep((current) => current - 1)}>Voltar</button>
+            ) : null}
+            <button className={`${ui.btn} ${ui.primary}`} type="button" onClick={next}>Continuar</button>
+          </div>
         </div>
       )}
     </div>

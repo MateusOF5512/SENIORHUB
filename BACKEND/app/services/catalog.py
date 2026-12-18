@@ -109,15 +109,25 @@ class CatalogService:
                 return category
         return None
 
+    def _primary_category(self, category_ids: list[str]) -> tuple[str, str]:
+        for category in self.categories.list():
+            if category["id"] in category_ids:
+                return category["group"], category["name"]
+        return "domestico", "Serviço"
+
     def _card(self, pro: dict) -> dict:
         reviews = [review for review in self.reviews.list() if review.get("professional_id") == pro["id"]]
         avg = round(sum(review["rating"] for review in reviews) / len(reviews), 1) if reviews else 0
+        group, name = self._primary_category(pro.get("category_ids", []))
         return {
             "id": pro["id"],
             "name": pro["name"],
+            "photo_url": pro.get("photo_url"),
             "profession": pro["profession"],
             "specialties": pro.get("specialties", []),
             "category_ids": pro.get("category_ids", []),
+            "category_group": group,
+            "category_name": name,
             "city": pro.get("city", ""),
             "state": pro.get("state", ""),
             "region": pro.get("region", ""),
@@ -129,6 +139,7 @@ class CatalogService:
             "availability": pro.get("availability", "disponivel"),
             "home_visit": bool(pro.get("home_visit")),
             "in_person": bool(pro.get("in_person")),
+            "remote_visit": bool(pro.get("remote_visit")),
             "featured": bool(pro.get("featured")),
             "demonstrative": True,
         }
@@ -183,6 +194,8 @@ class CatalogService:
         if params.get("home_visit") is True and not card["home_visit"]:
             return False
         if params.get("in_person") is True and not card["in_person"]:
+            return False
+        if params.get("remote_visit") is True and not card["remote_visit"]:
             return False
         if params.get("price_unit") and card["price_unit"] != params["price_unit"]:
             return False

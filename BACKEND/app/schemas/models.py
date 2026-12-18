@@ -38,9 +38,12 @@ class ReviewOut(BaseModel):
 class ProfessionalCard(BaseModel):
     id: str
     name: str
+    photo_url: str | None = None
     profession: str
     specialties: list[str]
     category_ids: list[str]
+    category_group: str
+    category_name: str
     city: str
     state: str
     region: str
@@ -52,6 +55,7 @@ class ProfessionalCard(BaseModel):
     availability: str
     home_visit: bool
     in_person: bool
+    remote_visit: bool
     featured: bool
     demonstrative: bool = True
 
@@ -128,6 +132,7 @@ class ClientPublic(BaseModel):
 class ClientOut(ClientPublic):
     email: str
     phone: str
+    photo_url: str | None = None
     created_at: str
 
 
@@ -159,6 +164,7 @@ class JobCard(BaseModel):
     title: str
     category_id: str
     category_name: str
+    category_group: str
     city: str
     state: str
     summary: str
@@ -171,6 +177,8 @@ class JobCard(BaseModel):
     elderly_count: int
     status: str
     home_visit: bool
+    in_person: bool
+    remote_visit: bool
 
 
 class JobPage(Page):
@@ -206,6 +214,8 @@ class JobWrite(BaseModel):
     state: str = Field(min_length=2, max_length=2)
     address: str = Field(min_length=5, max_length=180)
     home_visit: bool = False
+    in_person: bool = True
+    remote_visit: bool = False
     attendance_notes: str = Field(default="", max_length=500)
     weekdays: list[Weekday] = Field(min_length=1)
     schedule: str = Field(min_length=2, max_length=80)

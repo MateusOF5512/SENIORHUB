@@ -43,7 +43,7 @@ export function ProfilePage() {
   return (
     <form className={ui.stack} onSubmit={(event) => void save(event)}>
       <h1 className={ui.h1}>Meu perfil</h1>
-      <Monogram name={name || client.name} id={client.id} />
+      <Monogram name={name || client.name} id={client.id} photoUrl={client.photo_url} />
       <div className={ui.grid2}>
         <label className={ui.field}>Nome<input className={ui.input} required minLength={3} value={name} onChange={(event) => setName(event.target.value)} /></label>
         <label className={ui.field}>E-mail<input className={ui.input} required type="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label>

@@ -1,0 +1,264 @@
+.hero {
+  background: linear-gradient(165deg, var(--wash) 0%, var(--white) 58%);
+  border-bottom: 1px solid var(--line);
+  padding: 36px 0 28px;
+}
+
+.title {
+  margin: 8px 0 10px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  margin: 0;
+  max-width: 38rem;
+  color: var(--mute);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 22px;
+}
+
+.search {
+  flex: 1 1 280px;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 6px 28px rgba(18, 57, 197, 0.07);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search:focus-within {
+  border-color: var(--hub);
+  box-shadow: 0 8px 32px rgba(49, 137, 232, 0.14);
+}
+
+.searchIcon {
+  flex: none;
+  color: var(--hub);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.body {
+  padding-top: 8px;
+  padding-bottom: 64px;
+}
+
+.tabsWrap {
+  position: sticky;
+  top: var(--header);
+  z-index: 5;
+  background: color-mix(in srgb, var(--white) 92%, transparent);
+  backdrop-filter: blur(10px);
+  padding: 12px 0 0;
+  margin: 0 0 8px;
+}
+
+.block {
+  margin-top: 32px;
+  animation: rise 0.4s ease both;
+}
+
+.blockHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.groupIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  color: var(--royal);
+  flex: none;
+}
+
+.blockTitle {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.blockMeta {
+  margin: 2px 0 0;
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 14px;
+}
+
+.tile {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.tile:hover {
+  box-shadow:
+    inset 0 0 0 1px var(--royal),
+    0 10px 28px rgba(18, 57, 197, 0.09);
+  transform: translateY(-2px);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--hub);
+  outline-offset: 2px;
+}
+
+.tileName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  padding-right: 28px;
+}
+
+.tileDesc {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.tileFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.count {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--royal);
+  background: var(--wash);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.chevron {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  color: var(--hub);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.tile:hover .chevron,
+.tile:focus-visible .chevron {
+  opacity: 1;
+  transform: none;
+}
+
+.empty {
+  margin: 28px 0;
+  padding: 28px;
+  text-align: center;
+  background: var(--paper);
+  border-radius: var(--radius);
+  border: 1px dashed var(--line);
+  color: var(--mute);
+}
+
+.loading {
+  color: var(--mute);
+  margin: 24px 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block,
+  .tile {
+    animation: none;
+    transition: none;
+  }
+
+  .tile:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: 28px;
+  }
+
+  .tabsWrap {
+    margin-left: calc(-1 * min(16px, 4vw));
+    margin-right: calc(-1 * min(16px, 4vw));
+    padding-left: min(16px, 4vw);
+    padding-right: min(16px, 4vw);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

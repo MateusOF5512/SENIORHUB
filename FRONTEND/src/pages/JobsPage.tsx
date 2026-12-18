@@ -108,6 +108,7 @@ export function JobsPage() {
               <option value="">Qualquer</option>
               <option value="domiciliar">Domiciliar</option>
               <option value="presencial">Presencial</option>
+              <option value="remoto">Remoto</option>
             </select>
           </label>
           <label className={ui.field}>Jornada
