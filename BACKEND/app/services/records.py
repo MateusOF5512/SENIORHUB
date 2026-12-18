@@ -139,11 +139,10 @@ class AccountService:
         self._require_client(client_id)
         items = []
         for favorite in self.favorites.list_for_client(client_id):
-            try:
-                professional = self.catalog.get_professional(favorite["professional_id"])
-            except ApiError:
+            pro = self.catalog.professionals.get(favorite["professional_id"])
+            if pro is None:
                 continue
-            card = {key: professional[key] for key in professional if key in _CARD_KEYS}
+            card = self.catalog._card(pro)
             items.append(
                 {
                     "id": favorite["id"],
@@ -216,26 +215,6 @@ class AccountService:
         }
 
 
-_CARD_KEYS = {
-    "id",
-    "name",
-    "profession",
-    "specialties",
-    "category_ids",
-    "city",
-    "state",
-    "region",
-    "summary",
-    "rating_avg",
-    "review_count",
-    "reference_price",
-    "price_unit",
-    "availability",
-    "home_visit",
-    "in_person",
-    "featured",
-    "demonstrative",
-}
 
 
 class JobService:

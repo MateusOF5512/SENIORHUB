@@ -16,9 +16,21 @@ import type {
   Query,
 } from "../types/api.ts"
 
-const BASE =
-  import.meta.env.VITE_API_URL ??
-  `${window.location.protocol}//${window.location.hostname}:8000/api/v1`
+function apiBase(): string {
+  const fromEnv = import.meta.env.VITE_API_URL
+  if (fromEnv) return String(fromEnv).replace(/\/$/, "")
+
+  const { protocol, hostname } = window.location
+  if (hostname === "localhost" || hostname === "127.0.0.1") {
+    return `${protocol}//${hostname}:8000/api/v1`
+  }
+  if (hostname === "seniorhub.onrender.com") {
+    return "https://seniorhub-backend.onrender.com/api/v1"
+  }
+  return `${protocol}//${hostname}:8000/api/v1`
+}
+
+const BASE = apiBase()
 
 export class ApiError extends Error {
   status: number
@@ -42,14 +54,23 @@ function query(params?: Query) {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${BASE}${path}`, {
-    ...init,
-    headers: {
-      Accept: "application/json",
-      ...(init?.body ? { "Content-Type": "application/json" } : {}),
-      ...init?.headers,
-    },
-  })
+  let response: Response
+  try {
+    response = await fetch(`${BASE}${path}`, {
+      ...init,
+      headers: {
+        Accept: "application/json",
+        ...(init?.body ? { "Content-Type": "application/json" } : {}),
+        ...init?.headers,
+      },
+    })
+  } catch {
+    throw new ApiError(
+      0,
+      "network_error",
+      "Não foi possível falar com a API. No site publicado, confira se o backend no Render está no ar.",
+    )
+  }
   if (!response.ok) {
     let code = "error"
     let message = "Não foi possível concluir a operação."
@@ -93,7 +114,8 @@ export const api = {
   updateElderly: (id: string, body: ElderlyWrite) =>
     request<Elderly>(`/elderly/${id}`, { method: "PUT", body: JSON.stringify(body) }),
   deleteElderly: (id: string) => request<void>(`/elderly/${id}`, { method: "DELETE" }),
-  favorites: (clientId: string) => request<Favorite[]>(`/clients/${clientId}/favorites`),
+  favorites: (clientId: string, init?: RequestInit) =>
+    request<Favorite[]>(`/clients/${clientId}/favorites`, init),
   addFavorite: (clientId: string, professionalId: string) =>
     request<Favorite>(`/clients/${clientId}/favorites`, {
       method: "POST",

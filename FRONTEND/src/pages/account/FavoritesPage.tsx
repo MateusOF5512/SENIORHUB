@@ -14,9 +14,18 @@ export function FavoritesPage() {
   useEffect(() => {
     document.title = "Favoritos · SeniorHub"
     if (!clientId) return
-    api.favorites(clientId).then((favorites) => setItems(favorites.map((item) => item.professional))).catch((err: unknown) => {
-      setError(err instanceof Error ? err.message : "Não foi possível carregar os favoritos.")
-    })
+    const controller = new AbortController()
+    setError(null)
+    void api
+      .favorites(clientId, { signal: controller.signal })
+      .then((favorites) => {
+        setItems(favorites.map((item) => item.professional))
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") return
+        setError(err instanceof Error ? err.message : "Não foi possível carregar os favoritos.")
+      })
+    return () => controller.abort()
   }, [clientId, favoriteIds])
 
   return (

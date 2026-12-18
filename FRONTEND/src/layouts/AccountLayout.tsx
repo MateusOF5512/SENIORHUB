@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom"
+import acct from "../styles/account.module.css"
 import ui from "../styles/ui.module.css"
 
 const links = [
@@ -11,17 +12,20 @@ const links = [
 
 export function AccountLayout() {
   return (
-    <div className={`${ui.wrap} ${ui.page} ${ui.side}`}>
-      <nav className={ui.menu} aria-label="Conta">
-        {links.map(([to, label]) => (
-          <NavLink key={to} to={to} end={to === "/minha-conta"}>
-            {label}
-          </NavLink>
-        ))}
-      </nav>
-      <div>
+    <div className={`${ui.wrap} ${ui.page} ${acct.shell}`}>
+      <aside className={acct.aside}>
+        <p className={acct.asideTitle}>Conta</p>
+        <nav className={acct.menu} aria-label="Conta">
+          {links.map(([to, label]) => (
+            <NavLink key={to} to={to} end={to === "/minha-conta"}>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+      <main className={acct.main}>
         <Outlet />
-      </div>
+      </main>
     </div>
   )
 }
