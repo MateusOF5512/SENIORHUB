@@ -5,6 +5,39 @@
   align-items: start;
 }
 
+.filtersWrap {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.filtersToggle {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filtersToggle:hover {
+  border-color: var(--royal);
+  color: var(--royal);
+}
+
+.filtersChevron {
+  font-size: 0.85em;
+  color: var(--mute);
+}
+
 .filters {
   background: var(--white);
   border: 1px solid var(--line);

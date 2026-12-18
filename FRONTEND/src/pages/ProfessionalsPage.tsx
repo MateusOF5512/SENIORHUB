@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom"
+import { CollapsibleFilters } from "../components/CollapsibleFilters.tsx"
 import { EmptyState } from "../components/EmptyState.tsx"
 import { Pagination } from "../components/Pagination.tsx"
 import { ProfessionalCard } from "../components/ProfessionalCard.tsx"
@@ -144,6 +145,7 @@ export function ProfessionalsPage() {
         </label>
       </div>
       <div className={list.layout}>
+        <CollapsibleFilters>
         <form
           className={list.filters}
           onSubmit={(event) => {
@@ -219,6 +221,7 @@ export function ProfessionalsPage() {
             Limpar filtros
           </button>
         </form>
+        </CollapsibleFilters>
         <div className={list.list}>
           {loading ? <p role="status">Carregando…</p> : null}
           {error ? <p className={ui.error}>{error}</p> : null}

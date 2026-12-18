@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom"
+import { CollapsibleFilters } from "../components/CollapsibleFilters.tsx"
 import { EmptyState } from "../components/EmptyState.tsx"
 import { JobCard } from "../components/JobCard.tsx"
 import { Pagination } from "../components/Pagination.tsx"
@@ -93,6 +94,7 @@ export function JobsPage() {
       <h1 className={ui.h1}>Vagas</h1>
       <p className={ui.mute}>Pedidos publicados por famílias. Nada aqui contrata sozinho.</p>
       <div className={list.layout} style={{ marginTop: 18 }}>
+        <CollapsibleFilters>
         <form className={list.filters} onSubmit={(event) => { event.preventDefault(); apply(draft) }}>
           <label className={ui.field}>Categoria
             <select className={ui.select} value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })}>
@@ -139,6 +141,7 @@ export function JobsPage() {
             apply(cleared)
           }}>Limpar filtros</button>
         </form>
+        </CollapsibleFilters>
         <div className={list.list}>
           {loading ? <p role="status">Carregando…</p> : null}
           {error ? <p className={ui.error}>{error}</p> : null}
