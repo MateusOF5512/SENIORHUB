@@ -1,0 +1,19 @@
+:root {
+  --royal: #1239c5;
+  --hub: #3189e8;
+  --wash: #eaf2ff;
+  --paper: #f7f9fc;
+  --white: #ffffff;
+  --ink: #202938;
+  --mute: #687386;
+  --line: #e4e9f1;
+  --ok: #209b69;
+  --ok-wash: #e8f7f0;
+  --danger: #9b2c2c;
+  --radius: 12px;
+  --header: 72px;
+  --content: 1120px;
+  --font-display: "Sora", "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  color-scheme: light;
+}

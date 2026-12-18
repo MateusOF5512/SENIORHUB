@@ -1,0 +1,215 @@
+.hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  padding: 56px 0 36px;
+}
+
+.thesis {
+  max-width: 14em;
+  margin: 0 0 12px;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.lead {
+  max-width: 36rem;
+  color: var(--mute);
+  font-size: 1.15rem;
+  margin-bottom: 22px;
+}
+
+.slab { animation: rise 0.45s ease both; }
+
+.search {
+  display: flex;
+  align-items: stretch;
+  max-width: 760px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.search input {
+  border: 0;
+  min-height: 56px;
+  background: transparent;
+  padding: 0 18px;
+}
+
+.query { flex: 1.4; min-width: 0; }
+.city {
+  flex: 0.7;
+  min-width: 120px;
+  border-left: 1px solid var(--line) !important;
+}
+
+.search button {
+  margin: 6px;
+  border-radius: 999px;
+  padding: 0 22px;
+}
+
+.popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 14px;
+  max-width: 760px;
+}
+
+.popular span { color: var(--mute); font-size: 0.92rem; }
+
+.popular a {
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.popular a:hover { color: var(--royal); }
+
+.forWhom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.forWhom strong { color: var(--mute); font-weight: 700; font-size: 0.92rem; }
+
+.section { padding: 40px 0 8px; }
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+}
+
+.role {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.role:hover { color: var(--royal); }
+.role small { color: var(--mute); white-space: nowrap; flex-shrink: 0; }
+
+.talent {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.talentCard {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.talentCard:hover { border-color: var(--royal); }
+
+.who { display: flex; gap: 12px; align-items: center; }
+.who p { margin: 0; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  background: var(--wash);
+  color: var(--royal);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 32px;
+}
+
+.groups h3 { margin: 0 0 8px; font-size: 1.05rem; }
+
+.groups a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 36px;
+  align-items: center;
+}
+
+.groups a:hover { color: var(--royal); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.step {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.step b {
+  font-family: var(--font-display);
+  color: var(--royal);
+  font-size: 0.95rem;
+}
+
+.jobs { display: grid; }
+
+.job {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+
+.job:hover h3 { color: var(--royal); }
+.job h3 { margin: 0; font-size: 1.05rem; }
+.pay { text-align: right; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slab { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .search { flex-direction: column; border-radius: 16px; }
+  .city { border-left: 0 !important; border-top: 1px solid var(--line) !important; }
+  .roles, .talent, .groups, .steps, .job { grid-template-columns: 1fr; }
+  .pay { text-align: left; }
+}
